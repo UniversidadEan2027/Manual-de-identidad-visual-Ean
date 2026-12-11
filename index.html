@@ -2901,6 +2901,36 @@ window.addEventListener('load', () => {
   }
 });
 
+
+/* Enlaces de descarga (imágenes y PDF): dentro del visor de Claude el navegador bloquea <a download>, así que se entregan con la capacidad de descargas */
+(function(){
+  if (!(window.claude && window.claude.use)) return;
+  let ns = null; const ready = (async () => { try { ns = await window.claude.use('downloads'); } catch (e) { ns = null; } return ns; })();
+  const toast = document.createElement('div');
+  toast.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#151617;color:#fff;font:600 13px/1.4 Poppins,system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center';
+  document.body.appendChild(toast);
+  let tt; const say = (m) => { toast.textContent = m; toast.style.opacity = '1'; clearTimeout(tt); tt = setTimeout(() => toast.style.opacity = '0', 3200); };
+  document.addEventListener('click', async (e) => {
+    const a = e.target.closest && e.target.closest('a[download]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (!href || href === '#' || /^(https?:|data:|blob:|mailto:)/i.test(href)) return;
+    e.preventDefault();
+    const name = href.split('/').pop().split('?')[0];
+    try {
+      const res = await fetch(href, { cache: 'no-store' });
+      if (!res.ok) { say('Este archivo aún no está disponible: ' + name); return; }
+      const blob = await res.blob();
+      const d = ns || await ready;
+      if (!d || typeof d.save !== 'function') { window.open(href, '_blank', 'noopener'); return; }
+      await d.save({ filename: name, data: blob });
+      say('Descargado: ' + name);
+    } catch (err) {
+      if (err && err.code === 'declined') return;
+      say('No se pudo descargar ' + name);
+    }
+  }, true);
+})();
 </script>
 
 </body>
