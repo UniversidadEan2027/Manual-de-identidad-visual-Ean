@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23151617'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%2300bf68'/%3E%3C/svg%3E">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -335,6 +336,435 @@ footer.foot{background:var(--ink);color:#FFFFFF}
 footer.foot .wrap{padding-block:80px 40px;display:flex;flex-direction:column;gap:56px}
 footer.foot .legal{border-top:1px solid var(--ink-3);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;color:var(--grey-dot)}
 </style>
+<style id="extra-css">
+/* =========================================================
+   DETENER EL PULGAR · Guía de buenas prácticas
+   ========================================================= */
+.dt-hero{background:var(--ink);color:#FFFFFF;border-radius:40px 0 40px 0;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,4vw,56px);align-items:end;position:relative;overflow:hidden}
+@media (max-width:880px){.dt-hero{grid-template-columns:1fr;border-radius:28px 0 28px 0}}
+.dt-hero::after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border:1px solid rgba(255,255,255,.14);border-radius:50%;pointer-events:none}
+.dt-hero .eyebrow{color:rgba(255,255,255,.66)}
+.dt-hero h2{margin:0;font-size:clamp(46px,6.4vw,88px);line-height:.9;letter-spacing:-.035em;color:#FFFFFF;font-weight:900}
+.dt-hero h2 .dot{color:var(--green)}
+.dt-hero p{margin:0;color:rgba(255,255,255,.8);font-size:16px;line-height:1.65;max-width:54ch}
+.dt-hero .row{gap:10px}
+.dt-hero .btn{background:transparent;border-color:rgba(255,255,255,.55);color:#FFFFFF;font-size:14px;padding:12px 20px}
+.dt-hero .btn:hover{border-color:#FFFFFF;background:rgba(255,255,255,.08)}
+.dt-hero .btn.green{background:var(--green);border-color:var(--green);color:var(--ink)}
+.dt-hero .btn.green:hover{background:#00d074;border-color:#00d074;color:var(--ink)}
+.dt-moments{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.16);border-radius:22px 0 22px 0;overflow:hidden;border:1px solid rgba(255,255,255,.16)}
+.dt-moment{background:var(--ink);padding:16px 18px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.dt-moment b{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--green);font-weight:700}
+.dt-moment span{font-size:15px;font-weight:600;color:#FFFFFF;line-height:1.25}
+.dt-moment small{font-size:11.5px;color:rgba(255,255,255,.62);line-height:1.4}
+.dt-moments-head{grid-column:1/-1;background:var(--ink);padding:14px 18px 10px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.16)}
+
+/* Navegación de capítulos */
+.dt-guide{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.dt-nav{flex:1 1 248px;min-width:0;border:1px solid var(--line);border-radius:28px 0 28px 0;padding:12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:72px;background:#FFFFFF}
+.dt-nav .gtitle{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:10px 12px 8px}
+.dt-item{cursor:pointer;font:inherit;text-align:left;border:0;background:transparent;color:var(--ink-2);font-size:14px;font-weight:500;padding:9px 12px;border-radius:12px;display:flex;align-items:baseline;gap:10px;transition:background .14s var(--ease)}
+.dt-item small{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:22px;font-weight:600}
+.dt-item:hover{background:var(--soft)}
+.dt-item[aria-pressed="true"]{background:var(--ink);color:#FFFFFF}
+.dt-item[aria-pressed="true"] small{color:var(--green)}
+.dt-body{flex:999 1 540px;min-width:0}
+.dt-panel{display:flex;flex-direction:column;gap:24px}
+.dt-panel .gh{display:flex;flex-direction:column;gap:8px}
+.dt-panel .gh h3{margin:0;font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.dt-panel .gh p{margin:0;font-size:16px;line-height:1.6;color:var(--ink-3);max-width:660px}
+@media (max-width:820px){
+  .dt-nav{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:8px;gap:4px;flex:1 1 100%}
+  .dt-nav::-webkit-scrollbar{display:none}
+  .dt-nav .gtitle{display:none}
+  .dt-item{white-space:nowrap;padding:9px 13px}
+}
+
+/* Etiquetas de regla */
+.dt-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);align-self:flex-start;line-height:1.4;white-space:nowrap;max-width:100%}
+.dt-tag.ev{background:var(--green);border-color:var(--green);color:var(--ink)}
+.dt-tag.cr{background:#FFFFFF;border-color:var(--ink-2);color:var(--ink)}
+.dt-tag.mk{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
+.dt-tag.pv{background:#FFF4CC;border-color:#E3C25A;color:#5C4800}
+.dt-tag+.dt-tag{margin-left:6px}
+.dt-dark .dt-tag.cr{background:transparent;border-color:rgba(255,255,255,.5);color:#FFFFFF}
+.dt-dark .dt-tag.mk{background:#FFFFFF;border-color:#FFFFFF;color:var(--ink)}
+
+/* Bloques y utilidades */
+.dt-lead{display:flex;flex-direction:column;gap:10px}
+.dt-lead h3{margin:0;font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.dt-lead p{margin:0;font-size:16px;line-height:1.65;color:var(--ink-3);max-width:64ch}
+.dt-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.dt-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px}
+.dt-card{background:#FFFFFF;border:1px solid var(--line);border-radius:24px 0 24px 0;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dt-card b{font-size:16px;line-height:1.3}
+.dt-card p,.dt-card span{font-size:14px;line-height:1.6;color:var(--ink-3);margin:0}
+.dt-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.dt-card ul li{display:block;position:relative;padding-left:15px;font-size:14px;line-height:1.55;color:var(--ink-3)}
+.dt-card ul li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.dt-dark{background:var(--ink);color:#FFFFFF;border-radius:32px 0 32px 0;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:16px}
+.dt-dark h3,.dt-dark h4{margin:0;color:#FFFFFF;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.dt-dark p,.dt-dark li{color:rgba(255,255,255,.82);font-size:15px;line-height:1.65;margin:0}
+.dt-dark .dt-card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
+.dt-dark .dt-card b{color:#FFFFFF}
+.dt-dark .dt-card p,.dt-dark .dt-card span,.dt-dark .dt-card li{color:rgba(255,255,255,.78)}
+.dt-dark .dt-card ul li::before{background:var(--green)}
+.dt-note{background:var(--soft);border-radius:20px 0 20px 0;padding:18px 20px;font-size:14px;line-height:1.65;color:var(--ink-2)}
+.dt-note b{color:var(--ink)}
+.dt-note.green{background:#E2F4E4}
+.dt-note.dark{background:var(--ink);color:rgba(255,255,255,.86)}
+.dt-note.dark b{color:#FFFFFF}
+.dt-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.6;color:var(--ink-3)}
+.dt-list li{display:block;position:relative;padding-left:15px}
+.dt-list li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.dt-dark .dt-list{color:rgba(255,255,255,.82)}
+.dt-dark .dt-list b{color:#FFFFFF}
+.dt-quote{margin:0;font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.3;letter-spacing:-.02em;max-width:820px}
+.dt-quote .dot{color:var(--green)}
+
+/* Métricas */
+.dt-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:16px}
+.dt-metric{border-top:3px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dt-metric:nth-child(2){border-top-color:var(--green)}
+.dt-metric:nth-child(3){border-top-color:var(--green)}
+.dt-metric:nth-child(4){border-top-color:var(--green)}
+.dt-metric .n{font-size:clamp(38px,4.4vw,54px);font-weight:900;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.dt-metric .n small{font-size:.42em;font-weight:800;letter-spacing:0}
+.dt-metric p{margin:0;font-size:14px;line-height:1.6;color:var(--ink-3)}
+.dt-metric p b{color:var(--ink)}
+.dt-dark .dt-metric{border-top-color:rgba(255,255,255,.28)}
+.dt-dark .dt-metric .n{color:#FFFFFF}
+.dt-dark .dt-metric p{color:rgba(255,255,255,.74)}
+.dt-dark .dt-metric p b{color:#FFFFFF}
+
+/* Tablas */
+.dt-table{overflow-x:auto;border:1px solid var(--line);border-radius:20px 0 20px 0;background:#FFFFFF}
+.dt-table table{border-collapse:collapse;width:100%;min-width:600px;font-size:14px}
+.dt-table.wide table{min-width:760px}
+.dt-table th,.dt-table td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+.dt-table th{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:700;white-space:nowrap}
+.dt-table td b{font-weight:600}
+.dt-table tr:last-child td{border-bottom:0}
+.dt-table .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dt-table .ok{color:var(--green-dark);font-weight:700}
+.dt-table .no{color:#B42318;font-weight:700}
+.dt-table .blank{color:var(--mute);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.dt-table .sub{font-size:12.5px;color:var(--mute)}
+
+/* Anatomía de la pieza */
+.dt-anatomy{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:start}
+@media (max-width:760px){.dt-anatomy{grid-template-columns:1fr}}
+.dt-piece{aspect-ratio:4/5;border:1px solid var(--line);border-radius:20px 0 20px 0;overflow:hidden;display:flex;flex-direction:column;background:#FFFFFF;position:relative;min-width:0}
+.dt-piece .p-logo{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px dashed var(--line-2);font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
+.dt-piece .p-logo img{height:14px;width:auto}
+.dt-piece .p-gancho{padding:12px;font-size:clamp(18px,2.2vw,26px);font-weight:900;letter-spacing:-.03em;line-height:1;text-transform:uppercase}
+.dt-piece .p-foco{flex:1;background:linear-gradient(135deg,#DCDCDC,#B9B9B9);position:relative;display:flex;align-items:flex-end;padding:10px;min-height:90px}
+.dt-piece .p-foco span{font-size:9px;font-weight:700;letter-spacing:.08em;color:rgba(0,0,0,.55)}
+.dt-piece .p-prueba{padding:10px 12px;font-size:clamp(22px,3vw,34px);font-weight:900;color:var(--green-dark);line-height:1;border-top:1px dashed var(--line-2)}
+.dt-piece .p-cta{padding:8px 12px}
+.dt-piece .p-cta span{display:inline-block;background:var(--ink);color:#FFFFFF;font-size:10px;font-weight:700;padding:6px 10px;border-radius:999px}
+.dt-piece .p-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line);font-size:8.5px;color:var(--mute)}
+.dt-piece .p-foot img{height:12px}
+.dt-piece .tagline{position:absolute;right:6px;top:6px;font-size:8px;font-weight:700;background:var(--green);color:var(--ink);padding:3px 6px;border-radius:999px}
+
+/* Detonantes */
+.dt-detonantes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
+.dt-detonante{background:#FFFFFF;border:1px solid var(--line);border-radius:24px 0 24px 0;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dt-detonante .dn{font-size:12px;font-weight:800;color:var(--green-dark);letter-spacing:.06em}
+.dt-detonante b{font-size:16.5px;line-height:1.25}
+.dt-detonante p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-3)}
+
+/* Fallos numerados */
+.dt-fails{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px}
+.dt-fail{border-top:2px solid var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.dt-fail .fn{font-size:11px;font-weight:800;color:var(--mute);letter-spacing:.06em}
+.dt-fail b{font-size:15px;line-height:1.3}
+.dt-fail p{margin:0;font-size:13px;line-height:1.55;color:var(--ink-3)}
+.dt-fails.green .dt-fail{border-top-color:var(--green)}
+
+/* Escalera tipográfica */
+.dt-scale{background:var(--soft);border-radius:24px 0 24px 0;padding:24px;display:flex;align-items:baseline;gap:clamp(10px,2.4vw,26px);flex-wrap:wrap}
+.dt-scale span{line-height:.9;font-weight:800;letter-spacing:-.03em}
+.dt-scale .s1{font-size:clamp(54px,7vw,84px);font-family:'Mikro',var(--font);font-weight:900}
+.dt-scale .s2{font-size:clamp(36px,4.6vw,56px)}
+.dt-scale .s3{font-size:clamp(24px,3vw,36px)}
+.dt-scale .s4{font-size:clamp(17px,2vw,24px);font-weight:500;color:var(--ink-3)}
+.dt-scale small{flex-basis:100%;font-size:12.5px;color:var(--mute);line-height:1.5}
+
+/* Paleta por unidad */
+.dt-pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.dt-unit{border:1px solid var(--line);border-radius:18px 0 18px 0;overflow:hidden;background:#FFFFFF;min-width:0}
+.dt-unit .sw{height:44px;display:flex}
+.dt-unit .sw i{flex:1}
+.dt-unit .u{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}
+.dt-unit b{font-size:13px;line-height:1.25}
+.dt-unit span{font-size:11px;color:var(--mute);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* Flujo carrusel */
+.dt-flow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.dt-step{flex:1 0 108px;border:1px solid var(--line);border-radius:14px 0 14px 0;padding:10px 12px;display:flex;flex-direction:column;gap:3px;background:#FFFFFF}
+.dt-step.hi{background:var(--ink);border-color:var(--ink)}
+.dt-step .sn{font-size:10px;font-weight:800;color:var(--green-dark);letter-spacing:.06em}
+.dt-step b{font-size:13px;line-height:1.25}
+.dt-step span{font-size:11px;color:var(--mute);line-height:1.35}
+.dt-step.hi b{color:#FFFFFF}
+.dt-step.hi span{color:rgba(255,255,255,.6)}
+.dt-step.hi .sn{color:var(--green)}
+
+/* Timeline video */
+.dt-timeline{display:flex;gap:2px;border-radius:16px 0 16px 0;overflow:hidden;min-height:86px}
+.dt-seg{display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px 12px;background:var(--soft);min-width:0}
+.dt-seg:nth-child(1){flex:13;background:var(--ink);color:#FFFFFF}
+.dt-seg:nth-child(2){flex:27}
+.dt-seg:nth-child(3){flex:27}
+.dt-seg:nth-child(4){flex:13}
+.dt-seg:nth-child(5){flex:20;background:var(--green);color:var(--ink)}
+.dt-seg .t{font-size:10px;font-weight:800;letter-spacing:.06em;opacity:.75}
+.dt-seg b{font-size:12.5px;line-height:1.25;font-weight:700}
+@media (max-width:640px){.dt-timeline{flex-direction:column}.dt-seg{flex:none!important;min-height:56px}}
+
+/* Especímenes */
+.dt-specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:16px}
+.dt-spec{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dt-spec .frame{aspect-ratio:4/5;border-radius:18px 0 18px 0;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:14px;border:1px solid var(--line);background:#FFFFFF}
+.dt-spec .frame.dark{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.dt-spec .frame.green{background:var(--green);color:var(--ink);border-color:var(--green)}
+.dt-spec .frame.blue{background:#0033A3;color:#FFFFFF;border-color:#0033A3}
+.dt-spec .frame.photo{padding:0;border:0}
+.dt-spec .frame.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.dt-spec .frame.photo .ov{position:relative;z-index:1;margin-top:auto;background:linear-gradient(transparent,rgba(0,0,0,.85));padding:14px;color:#FFFFFF}
+.dt-spec .lg{font-size:7px;font-weight:800;letter-spacing:.1em;opacity:.7;display:flex;justify-content:space-between}
+.dt-spec .big{font-family:'Mikro',var(--font);font-weight:900;letter-spacing:-.03em;line-height:.92;text-transform:uppercase;font-size:clamp(24px,3.2vw,34px)}
+.dt-spec .mid{font-size:clamp(15px,1.8vw,19px);font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.dt-spec .sm{font-size:9px;line-height:1.45;opacity:.8}
+.dt-spec .sp{margin-top:auto;display:flex;flex-direction:column;gap:5px}
+.dt-spec .pillx{align-self:flex-start;font-size:8px;font-weight:800;letter-spacing:.06em;padding:5px 8px;border-radius:999px;background:var(--ink);color:#FFFFFF}
+.dt-spec .frame.green .pillx{background:var(--ink);color:#FFFFFF}
+.dt-spec .num{font-size:8px;font-weight:700;opacity:.6}
+.dt-spec figcaption{font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+.dt-spec figcaption b{color:var(--ink);font-weight:600}
+
+/* Checklist */
+.dt-checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}
+.dt-checkcol{background:#FFFFFF;border:1px solid var(--line);border-radius:24px 0 24px 0;padding:20px;display:flex;flex-direction:column;gap:10px}
+.dt-checkcol>h4{margin:0;font-size:14px;font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.dt-checkcol>h4 i{width:8px;height:8px;border-radius:50%;background:var(--green);display:block}
+.dt-check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--ink-2);cursor:pointer;padding:5px 0;border-bottom:1px dashed var(--line)}
+.dt-check:last-of-type{border-bottom:0}
+.dt-check input{appearance:none;-webkit-appearance:none;width:17px;height:17px;border:1.5px solid var(--line-2);border-radius:5px;flex:none;margin:1px 0 0;cursor:pointer;display:grid;place-items:center;transition:background .14s var(--ease),border-color .14s var(--ease)}
+.dt-check input::after{content:"";width:9px;height:5px;border-left:2px solid #FFFFFF;border-bottom:2px solid #FFFFFF;transform:rotate(-45deg) scale(0);transition:transform .14s var(--ease);margin-top:-2px}
+.dt-check input:checked{background:var(--green-dark);border-color:var(--green-dark)}
+.dt-check input:checked::after{transform:rotate(-45deg) scale(1)}
+.dt-check input:checked+span{text-decoration:line-through;text-decoration-color:var(--grey-dot);color:var(--mute)}
+.dt-progress{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--ink);color:#FFFFFF;border-radius:20px 0 20px 0;padding:16px 20px}
+.dt-progress .bar{flex:1 1 160px;height:6px;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden;min-width:120px}
+.dt-progress .bar i{display:block;height:100%;width:0;background:var(--green);border-radius:999px;transition:width .3s var(--ease)}
+.dt-progress b{font-size:15px;font-variant-numeric:tabular-nums}
+.dt-progress span{font-size:13px;color:rgba(255,255,255,.7)}
+.dt-reset{cursor:pointer;font:inherit;font-size:12px;font-weight:600;background:transparent;border:1px solid rgba(255,255,255,.4);color:#FFFFFF;border-radius:999px;padding:6px 12px}
+.dt-reset:hover{background:rgba(255,255,255,.1)}
+
+/* =========================================================
+   ECOSISTEMA DE IMÁGENES
+   ========================================================= */
+#imagenes{background:var(--soft)}
+.eco-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:stretch}
+@media (max-width:820px){.eco-intro{grid-template-columns:1fr}}
+.eco-manifiesto{background:var(--ink);color:#FFFFFF;border-radius:32px 0 32px 0;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:16px;justify-content:space-between}
+.eco-manifiesto p{margin:0;font-size:16px;line-height:1.65;color:rgba(255,255,255,.82)}
+.eco-manifiesto b{color:#FFFFFF}
+.eco-manifiesto .stats{display:flex;gap:18px 40px;flex-wrap:wrap}
+.eco-manifiesto .stats div{display:flex;flex-direction:column;gap:2px}
+.eco-manifiesto .stats .n{font-size:clamp(30px,3.6vw,42px);font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--green)}
+.eco-manifiesto .stats span{font-size:12px;color:rgba(255,255,255,.66)}
+.eco-pdf{background:#FFFFFF;border:1px solid var(--line);border-radius:32px 0 32px 0;padding:24px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.eco-pdf .doc{display:flex;align-items:center;gap:14px}
+.eco-pdf .doc i{width:44px;height:52px;border:1px solid var(--line-2);border-radius:6px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:9px;font-weight:800;color:var(--mute);flex:none;background:var(--soft)}
+.eco-pdf b{font-size:16px;line-height:1.3}
+.eco-pdf span{font-size:13px;color:var(--ink-3);line-height:1.5}
+.eco-pdf .btn{align-self:flex-start;font-size:14px;padding:11px 18px}
+
+.eco-fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.eco-fam{cursor:pointer;font:inherit;text-align:left;background:#FFFFFF;border:1px solid var(--line);border-radius:20px 0 20px 0;overflow:hidden;padding:0;display:flex;flex-direction:column;transition:border-color .16s var(--ease),transform .16s var(--ease)}
+.eco-fam:hover{border-color:var(--ink-2);transform:translateY(-2px)}
+.eco-fam[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.eco-fam img{width:100%;aspect-ratio:5/3;object-fit:cover;display:block}
+.eco-fam .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px}
+.eco-fam b{font-size:14px;line-height:1.25}
+.eco-fam span{font-size:12px;color:var(--mute)}
+
+.eco-ficha{background:#FFFFFF;border:1px solid var(--line);border-radius:24px 0 24px 0;padding:20px 22px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}
+@media (max-width:760px){.eco-ficha{grid-template-columns:1fr}}
+.eco-ficha h3{margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.eco-ficha p{margin:0;font-size:14px;line-height:1.6;color:var(--ink-3)}
+.eco-ficha dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px 18px}
+.eco-ficha dt{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-dark)}
+.eco-ficha dd{margin:4px 0 0;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+
+.eco-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.eco-count{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.eco-count b{color:var(--ink)}
+.eco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:12px}
+.eco-item{position:relative;border:0;padding:0;background:#DDD;border-radius:16px 0 16px 0;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3;display:block;isolation:isolate}
+.eco-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.eco-item:hover img,.eco-item:focus-visible img{transform:scale(1.045)}
+.eco-item::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));opacity:0;transition:opacity .2s var(--ease);pointer-events:none}
+.eco-item:hover::after,.eco-item:focus-visible::after{opacity:1}
+.eco-item .cap{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;color:#FFFFFF;font-size:11px;font-weight:600;text-align:left;opacity:0;transform:translateY(4px);transition:opacity .2s var(--ease),transform .2s var(--ease);pointer-events:none}
+.eco-item:hover .cap,.eco-item:focus-visible .cap{opacity:1;transform:none}
+.eco-empty{grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--mute);font-size:14px}
+
+/* Visor */
+.eco-lb{border:0;padding:0;background:transparent;max-width:min(1180px,96vw);width:100%;color:#FFFFFF;margin:auto}
+.eco-lb::backdrop{background:rgba(12,12,12,.92);backdrop-filter:blur(4px)}
+.eco-lb .box-lb{display:flex;flex-direction:column;gap:0;background:#111;border-radius:24px 0 24px 0;overflow:hidden}
+.eco-lb .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.eco-lb .top span{font-size:12px;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+.eco-lb .top .acts{display:flex;align-items:center;gap:8px}
+.eco-lb .top a,.eco-lb .top button{cursor:pointer;font:inherit;font-size:12px;font-weight:600;text-decoration:none;color:#FFFFFF;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;display:inline-flex;align-items:center;gap:6px}
+.eco-lb .top a:hover,.eco-lb .top button:hover{background:rgba(255,255,255,.12)}
+.eco-lb .lbstage{display:flex;align-items:center;gap:8px;padding:8px;min-height:200px}
+.eco-lb .lbstage img{flex:1;min-width:0;max-height:72vh;width:auto;object-fit:contain;border-radius:12px 0 12px 0;display:block;margin:0 auto;background:#0a0a0a}
+.eco-lb .navbtn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.4);color:#FFFFFF;cursor:pointer;display:grid;place-items:center;font-size:18px;line-height:1}
+.eco-lb .navbtn:hover{background:rgba(255,255,255,.16)}
+.eco-lb .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.75)}
+.eco-lb .foot b{color:#FFFFFF;font-size:13px;font-weight:600;display:block}
+@media (max-width:640px){
+  .eco-lb .lbstage img{max-height:58vh}
+  .eco-lb .top a span,.eco-lb .top button span{display:none}
+  .eco-lb .navbtn{width:38px;height:38px}
+}
+
+.dt-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:700px){.dt-grid-2{grid-template-columns:1fr}}
+.dt-nav{max-height:calc(100vh - 92px);overflow-y:auto;scrollbar-width:thin}
+@media (max-width:820px){.dt-nav{max-height:none;overflow-y:visible}}
+#imagenes .sec-head h2{font-size:clamp(40px,5vw,64px)}
+#imagenes .sec-head{flex-direction:column;align-items:flex-start;gap:14px}
+#imagenes .sec-head p{max-width:760px}
+@media (max-width:640px){.eco-lb .foot>span:last-child{display:none}}
+.eco-lb:focus,.eco-lb:focus-visible{outline:none}
+.eco-lb img:focus{outline:none}
+
+.dt-table{-webkit-overflow-scrolling:touch}
+.dt-scrollhint{display:none;margin:0 0 8px 2px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);transition:opacity .25s}
+@media (max-width:760px){
+  .dt-scrollhint{display:block}
+  .dt-table table{font-size:13px}
+  .dt-table th,.dt-table td{padding:11px 14px}
+}
+
+@media (max-width:640px){
+  .eco-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .eco-item .cap{left:9px;right:9px;bottom:8px;font-size:10px}
+  .eco-manifiesto .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+  .eco-manifiesto .stats div:last-child{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:10px}
+}
+@media (hover:none){
+  .eco-item.eco-first::after{opacity:1}
+  .eco-item.eco-first .cap{opacity:1;transform:none}
+}
+
+.dt-brief{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.dt-brief{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.dt-brief{grid-template-columns:1fr}}
+
+
+
+/* Shooting institucional */
+#shooting .sec-head{flex-direction:column;align-items:flex-start;gap:14px}
+#shooting .sec-head p{max-width:760px}
+.sh-hero{background:var(--ink);color:#FFFFFF;border-radius:48px 0 48px 0;padding:clamp(26px,4vw,54px);display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden}
+.sh-hero::after{content:"";position:absolute;right:-140px;top:-140px;width:460px;height:460px;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}
+.sh-quote{margin:0;font-size:clamp(28px,4.2vw,56px);font-weight:800;letter-spacing:-.035em;line-height:1.02;max-width:940px;text-wrap:balance;position:relative;z-index:1}
+.sh-sub{margin:0;font-size:clamp(15px,1.4vw,18px);line-height:1.6;color:rgba(255,255,255,.72);max-width:780px}
+.sh-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:20px;border-top:1px solid rgba(255,255,255,.16);padding-top:22px}
+.sh-stats .n{display:block;font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--green);font-variant-numeric:tabular-nums}
+.sh-stats span:last-child{display:block;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.66);margin-top:7px}
+.sh-hero .btn{background:transparent;border-color:rgba(255,255,255,.55);color:#FFFFFF}
+.sh-hero .btn:hover{border-color:#FFFFFF;background:rgba(255,255,255,.1)}
+.sh-hero .btn.green{background:var(--green);border-color:var(--green);color:var(--ink)}
+.sh-hero .btn.green:hover{background:var(--green-dark);border-color:var(--green-dark);color:#FFFFFF}
+.sh-note{margin:18px 0 0;font-size:13.5px;line-height:1.6;color:var(--mute);border-left:2px solid var(--green);padding-left:14px;max-width:860px}
+
+.sh-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin-top:44px}
+.sh-rule{border-top:3px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.sh-rule:nth-child(2){border-top-color:var(--green)}
+.sh-rule .rn{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mute)}
+.sh-rule b{font-size:18px;line-height:1.25}
+.sh-rule p{margin:0;font-size:14px;line-height:1.6;color:var(--ink-3)}
+
+.sh-fronts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
+@media (max-width:820px){.sh-fronts{grid-template-columns:1fr}}
+.sh-front{border:1px solid var(--line);border-radius:32px 0 32px 0;padding:28px;display:flex;flex-direction:column;gap:10px;background:#FFFFFF;min-width:0}
+.sh-front.dark{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
+.sh-front h3{margin:0;font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sh-front p{margin:0;font-size:15px;line-height:1.6;color:var(--ink-3)}
+.sh-front.dark p{color:rgba(255,255,255,.74)}
+.sh-front .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sh-front .chips span{font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.sh-front.dark .chips span{background:rgba(255,255,255,.12);color:#FFFFFF}
+
+.sh-block{margin-top:64px;display:flex;flex-direction:column;gap:22px}
+.sh-block-head{display:flex;flex-direction:column;gap:10px;max-width:820px}
+.sh-block-head h3{margin:0;font-size:clamp(26px,3vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.sh-block-head p{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink-3)}
+
+.sh-uni{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.sh-u{border:1px solid var(--line);border-radius:24px 0 24px 0;padding:20px;display:flex;flex-direction:column;gap:6px;background:#FFFFFF;min-width:0;grid-column:span 2}
+.sh-u:nth-child(4),.sh-u:nth-child(5){grid-column:span 3}
+@media (max-width:900px){.sh-uni{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-u,.sh-u:nth-child(4),.sh-u:nth-child(5){grid-column:auto}}
+@media (max-width:560px){.sh-uni{grid-template-columns:1fr}}
+.sh-u .un{font-size:12px;font-weight:800;color:var(--green-dark);letter-spacing:.08em}
+.sh-u b{font-size:17px;line-height:1.2}
+.sh-u p{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink-3)}
+.sh-u .lab{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+
+.sh-cast{display:flex;flex-direction:column;gap:14px}
+.sh-bar{display:flex;gap:3px;height:16px}
+.sh-bar span{border-radius:999px;min-width:8px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.sh-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--ink-2)}
+.sh-legend span{display:flex;align-items:center}
+.sh-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;flex:none}
+
+.sh-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;border-top:1px solid var(--line);margin:0}
+@media (max-width:900px){.sh-specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.sh-specs{grid-template-columns:1fr}}
+.sh-specs>div{padding:18px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.sh-specs dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.sh-specs dd{margin:0;font-size:15px;line-height:1.55;color:var(--ink-2)}
+
+.sh-day{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.sh-day{grid-template-columns:1fr}}
+.sh-b{border:1px solid var(--line);border-radius:24px 0 24px 0;padding:22px;display:flex;flex-direction:column;gap:12px;background:#FFFFFF;min-width:0}
+.sh-b:first-child{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.sh-b .time{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--green-dark);font-variant-numeric:tabular-nums}
+.sh-b:first-child .time{color:var(--green)}
+.sh-b h4{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.sh-b p{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink-3)}
+.sh-b:first-child p{color:rgba(255,255,255,.74)}
+.sh-b .who{display:flex;flex-wrap:wrap;gap:6px}
+.sh-b .who span{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--soft)}
+.sh-b:first-child .who span{background:rgba(255,255,255,.12);color:#FFFFFF}
+
+.sh-cond{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.sh-c{border:1px solid var(--line);border-radius:20px 0 20px 0;padding:20px;display:flex;flex-direction:column;gap:8px}
+.sh-c b{font-size:16px}
+.sh-c p{margin:0;font-size:14px;line-height:1.6;color:var(--ink-3)}
+
+.sh-close{margin-top:56px;background:var(--soft);border-radius:32px 0 32px 0;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.sh-close p{margin:8px 0 0;font-size:15px;line-height:1.6;color:var(--ink-2);max-width:720px}
+@media (max-width:640px){
+  .sh-hero{border-radius:32px 0 32px 0}
+  .sh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sh-close{padding:22px}
+  .sh-block{margin-top:48px}
+}
+#shooting .dt-table table{min-width:860px}
+#shooting .dt-table td:first-child,#shooting .dt-table th:first-child{min-width:180px}
+#shooting .dt-table td:last-child{min-width:320px}
+
+</style>
 
 <canvas class="dots-layer" id="heroDots" aria-hidden="true"></canvas>
 <nav class="mininav" id="miniNav" aria-label="Secciones del manual" aria-hidden="true">
@@ -348,6 +778,9 @@ footer.foot .legal{border-top:1px solid var(--ink-3);padding-top:24px;display:fl
       <li><a href="#composicion" tabindex="-1">Composición</a></li>
       <li><a href="#arquetipo" tabindex="-1">Arquetipo</a></li>
       <li><a href="#guia" tabindex="-1">Guía</a></li>
+      <li><a href="#detener" tabindex="-1">Detener</a></li>
+      <li><a href="#imagenes" tabindex="-1">Imágenes</a></li>
+      <li><a href="#shooting" tabindex="-1">Shooting</a></li>
       <li><a href="#meli" tabindex="-1">Meli</a></li>
       <li><a href="#merch" tabindex="-1">Merch</a></li>
     </ul>
@@ -361,7 +794,7 @@ footer.foot .legal{border-top:1px solid var(--ink-3);padding-top:24px;display:fl
       <div class="stack" style="gap:28px">
         <div class="kicker"><i></i><span class="eyebrow" style="color:var(--ink-3)">Universidad Ean · Identidad visual</span></div>
         <h1>Manual de<br>identidad visual<span class="dot">.</span></h1>
-        <p class="muted" style="margin:0;font-size:18px;line-height:1.6;max-width:480px">Este manual reúne las reglas para usar nuestra identidad: logotipo, color, tipografía, composición, nuestra mascota Meli y la línea de merch. Explóralo, prueba los elementos y descarga los logos oficiales.</p>
+        <p class="muted" style="margin:0;font-size:18px;line-height:1.6;max-width:480px">Este manual reúne las reglas para usar nuestra identidad: logotipo, color, tipografía, composición, nuestra mascota Meli, la línea de merch, la guía Detener el pulgar, el banco de imágenes del nuevo portal y el book de shooting institucional. Explóralo, prueba los elementos y descarga los recursos oficiales.</p>
         <div class="row" style="gap:12px">
           <a class="btn green" href="#indexNav">Empezar a explorar</a>
           <a class="btn" href="#recursos">Descargar logos</a>
@@ -381,6 +814,9 @@ footer.foot .legal{border-top:1px solid var(--ink-3);padding-top:24px;display:fl
       <a class="idx" href="#composicion"><span class="t">Composición<span class="dot">.</span></span><span class="d">Retícula 1:1 y 16:9</span></a>
       <a class="idx" href="#arquetipo"><span class="t">Arquetipo<span class="dot">.</span></span><span class="d">Tono, voz y rol por canal</span></a>
       <a class="idx" href="#guia"><span class="t">Guía de contenido<span class="dot">.</span></span><span class="d">Cubrimiento de eventos con el celular</span></a>
+      <a class="idx" href="#detener"><span class="t">Detener el pulgar<span class="dot">.</span></span><span class="d">Buenas prácticas para piezas de redes sociales</span></a>
+      <a class="idx" href="#imagenes"><span class="t">Ecosistema de imágenes<span class="dot">.</span></span><span class="d">Banco modular de fotografías para el nuevo portal</span></a>
+      <a class="idx" href="#shooting"><span class="t">Shooting institucional<span class="dot">.</span></span><span class="d">Dirección de arte, universos narrativos, casting y jornada</span></a>
       <a class="idx" href="#meli"><span class="t">Meli<span class="dot">.</span></span><span class="d">Construcción, versiones, stickers, Meli 3D y Meli Virtual</span></a>
       <a class="idx" href="#merch"><span class="t">Merch<span class="dot">.</span></span><span class="d">Agendas, accesorios y ropa</span></a>
     </nav>
@@ -775,7 +1211,1278 @@ footer.foot .legal{border-top:1px solid var(--ink-3);padding-top:24px;display:fl
   </div>
 </section>
 
-<!-- 07 MELI -->
+<!-- 07 DETENER EL PULGAR -->
+<section id="detener" class="sec">
+  <div class="wrap">
+    <div class="dt-hero">
+      <div class="dt-lead" style="gap:20px">
+        <span class="eyebrow">Universidad Ean · Guía de buenas prácticas · Diciembre 2026</span>
+        <h2 class="mikro">Detener<br>el pulgar<span class="dot">.</span></h2>
+        <p>Buenas prácticas para diseñar piezas de redes sociales que detienen el scroll, se recuerdan como Ean y consiguen que alguien las guarde, las envíe o actúe.</p>
+        <div class="row">
+          <a class="btn green" href="recursos/detener-el-pulgar-guia-ean.pdf" download>Descargar la guía · PDF</a>
+          <button class="btn" type="button" data-dt-jump="dt02">Ver el modelo</button>
+        </div>
+      </div>
+      <div class="dt-moments" aria-label="Los cuatro momentos de una pieza">
+        <div class="dt-moments-head">Cuatro momentos · una idea por pieza</div>
+        <div class="dt-moment"><b>01 Detener</b><span>¿Alguien para el pulgar?</span><small>0-0,5 s · thumb-stop</small></div>
+        <div class="dt-moment"><b>02 Sentir</b><span>¿Qué siente quien la ve?</span><small>Segundos · respuesta emocional</small></div>
+        <div class="dt-moment"><b>03 Recordar</b><span>¿Se recuerda y se atribuye a la Ean?</span><small>Días · ad recall + linkage</small></div>
+        <div class="dt-moment"><b>04 Actuar</b><span>¿Guarda, envía, hace clic o deja sus datos?</span><small>Ahora o después · línea base</small></div>
+      </div>
+    </div>
+
+    <div class="dt-guide">
+      <nav class="dt-nav" aria-label="Capítulos de la guía Detener el pulgar">
+        <span class="gtitle">Capítulos</span>
+        <button type="button" class="dt-item" data-dt="dt01" aria-pressed="true"><small>00</small>Antes de empezar</button>
+        <button type="button" class="dt-item" data-dt="dt02" aria-pressed="false"><small>01</small>El modelo</button>
+        <button type="button" class="dt-item" data-dt="dt03" aria-pressed="false"><small>02</small>La marca</button>
+        <button type="button" class="dt-item" data-dt="dt04" aria-pressed="false"><small>03</small>Emoción y métricas</button>
+        <button type="button" class="dt-item" data-dt="dt05" aria-pressed="false"><small>04</small>Detener</button>
+        <button type="button" class="dt-item" data-dt="dt06" aria-pressed="false"><small>05</small>Anatomía y fallos</button>
+        <button type="button" class="dt-item" data-dt="dt07" aria-pressed="false"><small>06</small>Jerarquía y tipografía</button>
+        <button type="button" class="dt-item" data-dt="dt08" aria-pressed="false"><small>07</small>Color e imagen</button>
+        <button type="button" class="dt-item" data-dt="dt09" aria-pressed="false"><small>08</small>Formatos y layout</button>
+        <button type="button" class="dt-item" data-dt="dt10" aria-pressed="false"><small>09</small>Volver</button>
+        <button type="button" class="dt-item" data-dt="dt11" aria-pressed="false"><small>10</small>Video y medición</button>
+        <button type="button" class="dt-item" data-dt="dt12" aria-pressed="false"><small>11</small>Producción y fuentes</button>
+      </nav>
+
+      <div class="dt-body">
+
+        <!-- 00 ANTES DE EMPEZAR -->
+        <section class="dt-panel" data-dt="dt01" aria-label="Antes de empezar">
+          <div class="dt-lead">
+            <span class="eyebrow">Antes de empezar</span>
+            <h3>Tres tipos de regla. Cada una pesa distinto<span class="dot">.</span></h3>
+            <p>Cada regla de esta guía lleva una etiqueta. Así, al convertirla en guía de uso, se sabe qué se cumple siempre, qué se prueba y qué se cita con fuente.</p>
+          </div>
+          <div class="dt-grid3">
+            <div class="dt-card"><span class="dt-tag ev">Evidencia · Demostrado</span><b>Lo respalda un estudio o una guía oficial</b><p>Se cita con fuente y año. Si la fuente figura «por verificar», no se cita hacia afuera hasta confirmarla.</p></div>
+            <div class="dt-card"><span class="dt-tag cr">Criterio · oficio</span><b>Tamaños, tiempos, márgenes y pruebas rápidas</b><p>No viene de un estudio: es el punto de partida, y las pruebas con campañas Ean lo ajustan.</p></div>
+            <div class="dt-card"><span class="dt-tag mk">Marca Ean</span><b>Manual de Identidad Visual Ean 2026</b><p>Viene del manual y de las decisiones del 30 de noviembre de 2026. Prevalece cuando choca con un criterio.</p></div>
+          </div>
+          <div class="dt-dark">
+            <span class="dt-tag ev">Qué cambió</span>
+            <h3>Ocho correcciones frente a la versión anterior<span class="dot">.</span></h3>
+            <div class="dt-grid2">
+              <ul class="dt-list">
+                <li><b>Métricas unificadas.</b> Una definición por métrica y una sola tabla. Antes los rangos de Meta, TikTok y LinkedIn estaban cruzados entre páginas.</li>
+                <li><b>Marca temprana.</b> Se elimina «logo al pie a 32 px». Se mantiene la prohibición de abrir con cortinilla.</li>
+                <li><b>Texto en movimiento.</b> De «5-10 palabras por segundo», ilegible, a un máximo de 15 caracteres por segundo.</li>
+                <li><b>Tamaños y zonas seguras</b> alineados con el manual Ean.</li>
+              </ul>
+              <ul class="dt-list">
+                <li><b>Contraste medido en pantalla,</b> no en píxeles del lienzo: un texto de 24 px en un lienzo de 1080 no es «texto grande».</li>
+                <li><b>Pruebas por eventos,</b> no por «mil impresiones».</li>
+                <li><b>Cifras sin fuente verificable</b> retiradas o reetiquetadas como criterio.</li>
+                <li><b>Especímenes con marcadores [DATO],</b> «graduados», paleta por unidad y sellos Ean.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="dt-note green"><b>Cómo pasar de esta guía a la guía de uso.</b> Las reglas Marca Ean pasan tal cual. Los criterios se convierten en plantillas y se validan con la línea base de las campañas Ean. La evidencia «por verificar» se confirma antes de citarla.</div>
+        </section>
+
+        <!-- 01 EL MODELO -->
+        <section class="dt-panel" data-dt="dt02" aria-label="El modelo" hidden>
+          <div class="dt-lead">
+            <span class="eyebrow">El modelo</span>
+            <h3>Cuatro momentos. Una idea por pieza<span class="dot">.</span></h3>
+            <p>Cada pieza se juega en cuatro momentos. Las plataformas miden el primero y el último; la ciencia publicitaria, los dos del medio. Un sistema completo vigila los cuatro, no solo el clic.</p>
+          </div>
+          <div class="dt-grid-2">
+            <div class="dt-card"><span class="dt-tag cr">01 · Detener · 0-0,5 s</span><b>¿Alguien para el pulgar?</b><p>En video, thumb-stop. En estático, prueba de miniatura.</p></div>
+            <div class="dt-card"><span class="dt-tag cr">02 · Sentir · segundos</span><b>¿Qué siente quien la ve?</b><p>Encuesta de respuesta emocional con opciones cerradas.</p></div>
+            <div class="dt-card"><span class="dt-tag cr">03 · Recordar · días</span><b>¿Se recuerda y se atribuye a la Ean?</b><p>Ad recall más brand linkage.</p></div>
+            <div class="dt-card"><span class="dt-tag cr">04 · Actuar · ahora o después</span><b>¿Guarda, envía, hace clic o deja sus datos?</b><p>Comparado con la línea base Ean.</p></div>
+          </div>
+          <div class="dt-grid2">
+            <blockquote class="dt-quote">Una pieza que solo gana el clic es de performance. Una que se recuerda sin marca no construye nada<span class="dot">.</span></blockquote>
+            <div class="dt-card">
+              <span class="dt-tag cr">La regla que ordena el resto</span>
+              <b>Una pieza, una idea, una acción.</b>
+              <p>Si el brief pide dos beneficios, son dos piezas. Si la frase de recuerdo necesita una «y», sobra algo.</p>
+              <p>Ninguna pieza se aprueba con una sola métrica ni se descarta por una sola cifra: el mapa se lee completo.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 LA MARCA -->
+        <section class="dt-panel" data-dt="dt03" aria-label="La marca" hidden>
+          <div class="dt-lead">
+            <span class="eyebrow">Capa 1 · Distintividad y marca</span>
+            <h3>La marca se reconoce antes que el logo<span class="dot">.</span></h3>
+            <p>Un activo distintivo es cualquier elemento distinto del nombre que trae la marca a la memoria: un color, una tipografía, un personaje, un tratamiento de foto. Cuando funciona, la pieza se atribuye antes de leer el logo.</p>
+          </div>
+          <div class="dt-grid3">
+            <div class="dt-card"><span class="dt-tag ev">Evidencia</span><b>Ehrenberg-Bass Institute</b><p>Mide los activos por fama (cuántos compradores los asocian a la marca) y unicidad (si los asocian a otra).</p></div>
+            <div class="dt-card"><span class="dt-tag ev">Evidencia</span><span class="dt-tag pv">Por verificar</span><b>Ipsos, vía Marketing Week</b><p>Solo alrededor del 15 % de los activos de marca evaluados era «verdaderamente distintivo».</p></div>
+            <div class="dt-card"><span class="dt-tag ev">Evidencia</span><b>TikTok · Creative Codes</b><p>El 90 % del impacto en recuerdo de un anuncio se captura en los primeros 6 segundos.</p></div>
+          </div>
+          <div class="dt-note dark"><b>Marcar temprano no es abrir con el logo.</b> Lo que mata el thumb-stop es la cortinilla o el logo animado como primer fotograma. Lo que construye recuerdo es que la marca esté presente desde el inicio, integrada en la pieza.</div>
+          <div class="dt-grid2">
+            <div class="dt-card"><b>Qué implica</b><p>La distintividad se gana repitiendo los mismos activos en contextos distintos, no variando cada mes.</p><p>Activos Ean a sostener: el verde <b>#00BF68</b>, Mikro en el título, Meli en sus versiones aprobadas y un tratamiento fotográfico documental común.</p></div>
+            <div class="dt-card"><span class="dt-tag cr">Prueba de atribución</span><b>Cinco a ocho personas, logo tapado</b><p>Mostrar la pieza en miniatura a 5-8 personas del público objetivo (no del equipo, que ya conoce la marca). Si menos de la mitad dice «Ean», reforzar el activo distintivo, no agrandar el logo.</p></div>
+          </div>
+          <div class="dt-table">
+            <table>
+              <thead><tr><th>Pieza</th><th>Dónde va la marca · Marca Ean</th></tr></thead>
+              <tbody>
+                <tr><td><b>Estático y carrusel</b></td><td>Logo arriba (izquierda, centro o derecha). En carrusel, en la primera lámina; cierre completo en la última.</td></tr>
+                <tr><td><b>Video</b></td><td>Logo o activo de marca en los primeros 3 s, y cierre de marca en los últimos 3-5 s. Nunca cortinilla de entrada.</td></tr>
+                <tr><td><b>Nativo o UGC</b></td><td>Logo en el cierre o confiado al perfil Ean que publica.</td></tr>
+                <tr><td><b>Toda pauta</b></td><td>Vigilada MinEducación visible y legible.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 03 EMOCIÓN Y MÉTRICAS -->
+        <section class="dt-panel" data-dt="dt04" aria-label="Emoción y métricas" hidden>
+          <div class="dt-lead">
+            <span class="eyebrow">Capa 1 · Emoción y memoria</span>
+            <h3>Lo que se siente se recuerda mejor<span class="dot">.</span></h3>
+            <p>La publicidad que se recuerda no es la que mejor explica el programa, sino la que hace sentir algo mientras lo explica. Y recordar la pieza no basta: tiene que recordarse como Ean.</p>
+          </div>
+          <div class="dt-metrics">
+            <div class="dt-metric"><span class="dt-tag ev">Evidencia</span><span class="n">31<small>%</small></span><p>de las campañas predominantemente emocionales reportó efectos de beneficio muy grandes, frente al 16 % de las racionales. Binet y Field, IPA Databank.</p></div>
+            <div class="dt-metric"><span class="dt-tag ev">Evidencia</span><span class="dt-tag pv">Por verificar</span><span class="n">1-5<small>★</small></span><p>System1 califica la respuesta emocional con estrellas y la relaciona con crecimiento de cuota a largo plazo. Usar la escala como concepto; las cifras, solo tras confirmarlas.</p></div>
+            <div class="dt-metric"><span class="dt-tag ev">Evidencia</span><span class="n">≠</span><p><b>Ad recall no es brand linkage.</b> El primero dice «vi algo»; el segundo, «sé que era de la Ean». Recall alto con linkage bajo es presupuesto sin dueño.</p></div>
+          </div>
+          <div class="dt-grid2">
+            <div class="dt-card"><b>Qué se siente en una pieza corta</b><p>En feed no hay treinta segundos para un relato. La emoción cabe en un gesto: una cara que mira algo, una frase que incomoda, un contraste que sorprende.</p></div>
+            <div class="dt-card"><b>Disponibilidad mental</b><p>Ehrenberg-Bass trabaja con <i>category entry points</i>: las situaciones que traen la categoría a la cabeza. Cada pieza refuerza uno; ninguna los cubre todos.</p><div class="row" style="gap:6px"><span class="pill" style="font-size:12.5px;padding:6px 11px">«Quiero estudiar de noche»</span><span class="pill" style="font-size:12.5px;padding:6px 11px">«Busco un posgrado virtual»</span><span class="pill" style="font-size:12.5px;padding:6px 11px">«Necesito homologar»</span></div></div>
+          </div>
+          <div class="dt-table">
+            <table>
+              <thead><tr><th>Métrica</th><th>Qué responde</th><th>Dónde</th></tr></thead>
+              <tbody>
+                <tr><td><b>Respuesta emocional</b></td><td>¿Qué sintió? Dos o tres adjetivos con opciones cerradas, no «¿te gustó?».</td><td>Encuesta propia o panel</td></tr>
+                <tr><td><b>Ad recall lift</b></td><td>¿Más gente recuerda haber visto la pieza?</td><td>Estudio de Brand Lift</td></tr>
+                <tr><td><b>Brand linkage</b></td><td>De quienes la recuerdan, ¿cuántos la atribuyen a la Ean?</td><td>Encuesta propia</td></tr>
+                <tr><td><b>Awareness asistida y espontánea</b></td><td>¿La Ean está en la lista mental de opciones?</td><td>Estudio de marca semestral</td></tr>
+                <tr><td><b>Cobertura de CEP</b></td><td>¿Cuántas situaciones de elección evocan a la Ean?</td><td>Estudio de disponibilidad mental</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="dt-note"><b>Ad recall en Meta.</b> El <i>ad recall lift</i> estimado de Ads Manager es un modelo, no una medición con grupo de control. Para medir de verdad se usa un estudio de Brand Lift (grupo expuesto frente a control), que tiene requisitos de inversión mínima: confirmarlos con Meta antes de planear.</div>
+          <div class="dt-lead" style="margin-top:8px">
+            <span class="eyebrow">Capa 1 · Glosario único de métricas</span>
+            <h3>Una definición por métrica. Una sola línea base<span class="dot">.</span></h3>
+            <p>Esta tabla manda sobre cualquier otra cifra de la guía. Cada señal se corrige en un lugar distinto de la pieza: cambiar el color cuando falla el ritmo es gastar presupuesto sin diagnóstico.</p>
+          </div>
+          <div class="dt-table wide">
+            <table>
+              <thead><tr><th>Métrica</th><th>Fórmula</th><th>Qué responde</th><th>Si falla, revisar</th></tr></thead>
+              <tbody>
+                <tr><td><b>Thumb-stop</b><br><span class="sub">También «hook rate»</span></td><td>Reproducciones de 3 s ÷ impresiones</td><td>¿Se detiene el scroll? Solo video.</td><td>Primer fotograma</td></tr>
+                <tr><td><b>Hold rate</b></td><td>ThruPlays (15 s o completo) ÷ reproducciones de 3 s</td><td>¿Sigue viendo?</td><td>Ritmo, densidad, dato a la mitad</td></tr>
+                <tr><td><b>Prueba de miniatura</b></td><td>% de personas que nombran tema y acción tras 3 s</td><td>¿Detiene y se entiende? Estático.</td><td>Mancha dominante y titular</td></tr>
+                <tr><td><b>Tasa de guardado</b></td><td>Guardados ÷ alcance</td><td>¿Sirve después?</td><td>Utilidad y formato</td></tr>
+                <tr><td><b>Tasa de envío</b></td><td>Envíos y compartidos ÷ alcance</td><td>¿Dice algo de quien lo envía?</td><td>Identidad y conversación</td></tr>
+                <tr><td><b>CTR de enlace</b></td><td>Clics en el enlace ÷ impresiones</td><td>¿Quiere el siguiente paso?</td><td>Oferta, CTA, zona segura</td></tr>
+                <tr><td><b>Costo por lead</b></td><td>Inversión ÷ leads válidos</td><td>¿Cuánto cuesta el interesado?</td><td>Promesa y página de destino</td></tr>
+                <tr><td><b>Brand linkage</b></td><td>Atribuyen a la Ean ÷ recuerdan la pieza</td><td>¿Se recuerda como Ean?</td><td>Activo distintivo, no el logo</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="dt-table">
+            <table>
+              <thead><tr><th>Línea base Ean</th><th>Meta · 4:5</th><th>Meta · 9:16</th><th>TikTok</th><th>LinkedIn</th></tr></thead>
+              <tbody>
+                <tr><td><b>Thumb-stop</b></td><td class="blank">[ ___ % ]</td><td class="blank">[ ___ % ]</td><td class="blank">[ ___ % ]</td><td class="blank">[ ___ % ]</td></tr>
+                <tr><td><b>Hold rate</b></td><td class="blank">[ ___ % ]</td><td class="blank">[ ___ % ]</td><td class="blank">[ ___ % ]</td><td class="blank">[ ___ % ]</td></tr>
+                <tr><td><b>CTR de enlace</b></td><td class="blank">[ ___ % ]</td><td class="blank">[ ___ % ]</td><td class="blank">[ ___ % ]</td><td class="blank">[ ___ % ]</td></tr>
+                <tr><td><b>Costo por lead</b></td><td class="blank">[ COP ___ ]</td><td class="blank">[ COP ___ ]</td><td class="blank">[ COP ___ ]</td><td class="blank">[ COP ___ ]</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="dt-note"><b>Por qué no hay benchmarks externos.</b> Los de la versión anterior venían de blogs de proveedores, estaban cruzados entre plataformas y en dólares de otros mercados. Se reemplazan por la mediana del último semestre de campañas Ean, por formato y plataforma, y se actualizan cada semestre.</div>
+        </section>
+
+        <!-- 04 DETENER -->
+        <section class="dt-panel" data-dt="dt05" aria-label="01 Detener" hidden>
+          <div class="dt-dark">
+            <span class="dt-tag ev">Capa 2 · Uso controlado en la marca</span>
+            <h3 class="mikro" style="font-size:clamp(40px,5.4vw,68px);line-height:.92">01 Detener.<br>El primer segundo<span class="dot">.</span></h3>
+            <p>Un scroll stopper resuelve el primer medio segundo: interrumpe el patrón del feed y gana la mirada. De aquí en adelante, cada regla de diseño se aplica dentro del manual Ean.</p>
+            <div class="dt-metrics" style="margin-top:6px">
+              <div class="dt-metric"><span class="dt-tag ev">Evidencia</span><span class="n">1,7<small> s</small></span><p>Atención media a una pieza en el feed móvil (2,5 s en escritorio). Meta, 2016.</p></div>
+              <div class="dt-metric"><span class="dt-tag ev">Evidencia</span><span class="n">41<small>%</small></span><p>de los videos móviles analizados no se entendía sin sonido. Meta, 2016.</p></div>
+              <div class="dt-metric"><span class="dt-tag ev">Evidencia</span><span class="n">+12<small>%</small></span><p>de tiempo de visualización con subtítulos, en pruebas de Meta, 2016.</p></div>
+            </div>
+          </div>
+          <div class="dt-note"><b>Una advertencia sobre los 50 ms.</b> La cifra viene de un estudio de 2006 sobre la impresión estética de páginas web (Lindgaard y otros). Sirve como analogía de lo rápido que se juzga una imagen, no como métrica de redes. En esta guía no se mide nada «en 50 ms».</div>
+          <div class="dt-lead">
+            <span class="eyebrow">01 · Detener · Detonantes</span>
+            <h3>Seis detonantes que paran el pulgar<span class="dot">.</span></h3>
+            <p>Un detonante es una diferencia perceptible con el patrón del feed. Basta uno bien ejecutado; como máximo, dos. Los seis funcionan en miniatura y en silencio.</p>
+          </div>
+          <div class="dt-detonantes">
+            <div class="dt-detonante"><span class="dn">01</span><b>Contraste con el feed</b><p>Un campo oscuro entre piezas claras, o al revés.</p><span class="dt-tag cr">Criterio</span><p>Prueba: en escala de grises, lo primero que se ve debe ser el foco.</p></div>
+            <div class="dt-detonante"><span class="dn">02</span><b>Rostro en acción</b><p>Una persona real haciendo algo, no posando. El texto no cruza ojos, boca ni manos.</p><span class="dt-tag mk">Marca Ean</span><p>Solo con autorización de uso de imagen.</p></div>
+            <div class="dt-detonante"><span class="dn">03</span><b>Palabra enorme</b><p>De 4 a 7 letras, a 220-300 px en un lienzo de 1080.</p><span class="dt-tag mk">Marca Ean</span><p>En Mikro Black, que además es activo distintivo.</p></div>
+            <div class="dt-detonante"><span class="dn">04</span><b>Dato que incomoda</b><p>Una cifra que contradice la intuición.</p><span class="dt-tag mk">Marca Ean</span><p>Con fuente, año y denominador; sin fuente verificable no se publica.</p></div>
+            <div class="dt-detonante"><span class="dn">05</span><b>Textura inesperada</b><p>Grano, papel, duotono o halftone sobre la imagen, nunca sobre el texto, el logo ni los sellos.</p><span class="dt-tag cr">Criterio</span><p>Sutil, salvo que la textura sea el tema.</p></div>
+            <div class="dt-detonante"><span class="dn">06</span><b>Movimiento desde el frame 0</b><p>En video, el primer fotograma ya tiene sujeto, texto y contraste. En estático, el movimiento se sugiere con recorte y desplazamiento.</p></div>
+          </div>
+          <div class="dt-grid2">
+            <div class="dt-note"><b>Lo que no detiene.</b> La cortinilla de logo, el plano lento, el texto denso en los primeros dos segundos, la foto de banco sonriendo frente al portátil y el degradado decorativo.</div>
+            <div class="dt-note green"><b>La prueba del activo.</b> Si la pieza se podría firmar con el logo de otra universidad sin cambiar nada, le falta un activo distintivo Ean.</div>
+          </div>
+        </section>
+
+        <!-- 05 ANATOMÍA Y FALLOS -->
+        <section class="dt-panel" data-dt="dt06" aria-label="Anatomía y fallos" hidden>
+          <div class="dt-lead">
+            <span class="eyebrow">01 · Detener · Anatomía</span>
+            <h3>Qué se registra y en qué orden<span class="dot">.</span></h3>
+            <p>El primer segundo, en orden. Estructura base del manual Ean en 4:5 (1080 × 1350). Zona segura: 60 px por lado. Las proporciones son guía de composición, no medición.</p>
+          </div>
+          <div class="dt-anatomy">
+            <figure class="dt-piece" aria-label="Esquema de la estructura de una pieza 4:5">
+              <div class="p-logo"><img src="img/logo-negro.png" alt="Ean"><span>ÁREA SEGURA 4X</span></div>
+              <div class="p-gancho">Gancho · titular 3-7 palabras</div>
+              <div class="p-foco"><span>FOCO VISUAL · IMAGEN A SANGRE</span></div>
+              <div class="p-prueba">[ 00 % ]</div>
+              <div class="p-cta"><span>AGENDA TU ASESORÍA</span></div>
+              <div class="p-foot"><span>SLOGAN + QS</span><span>VIGILADA MINEDUCACIÓN</span></div>
+            </figure>
+            <div class="dt-table">
+              <table style="min-width:420px">
+                <thead><tr><th>Momento</th><th>Qué se registra</th><th>Cómo se comprueba</th></tr></thead>
+                <tbody>
+                  <tr><td><b>De entrada</b></td><td>Una mancha dominante: foto o palabra. El activo de marca ya visible.</td><td>Miniatura, de reojo</td></tr>
+                  <tr><td><b>1 s</b></td><td>El titular completo, de 3 a 7 palabras.</td><td>Desenfoque fuerte</td></tr>
+                  <tr><td><b>2 s</b></td><td>La prueba: cifra, rostro o sello.</td><td>Desenfoque medio</td></tr>
+                  <tr><td><b>3 s</b></td><td>La acción y dónde hacerla.</td><td>Test de 3 segundos</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="dt-grid2">
+            <div class="dt-card"><span class="dt-tag cr">Test de 3 segundos</span><b>¿Qué es y qué te piden hacer?</b><p>Mostrar la miniatura 3 s a 5-8 personas del público objetivo y preguntar «¿qué es y qué te piden hacer?». Pasa si la mayoría nombra el tema y la acción. «Un post bonito» significa que no hay jerarquía.</p></div>
+            <div class="dt-card"><span class="dt-tag ev">Squint test · Nielsen Norman Group</span><b>Desenfoca la pieza</b><p>Lo que sobrevive debe ser el foco, no el logo, el fondo ni una foto decorativa. Repetirlo en escala de grises: si no funciona sin color, el contraste de valor no está resuelto.</p></div>
+          </div>
+          <div class="dt-grid3">
+            <div class="dt-card"><b>Narrativa comprimida</b><p>Gancho → problema → prueba → oferta → acción. En estático, cada nivel tipográfico asume un papel.</p></div>
+            <div class="dt-card"><b>Tres ganchos</b><p><b>Dato:</b> fondo oscuro y cifra grande. <b>Rostro:</b> foto documental a sangre con texto en la sombra. <b>Pregunta:</b> cinco palabras con una sola subrayada.</p></div>
+            <div class="dt-card"><b>Logo sí, cortinilla no</b><p>El logo va arriba y a su tamaño de manual, sin competir con el gancho: la mancha dominante es el mensaje.</p></div>
+          </div>
+
+          <div class="dt-lead" style="margin-top:8px">
+            <span class="eyebrow">01 · Detener · Fallos frecuentes</span>
+            <h3>Piezas que nadie mira<span class="dot">.</span></h3>
+            <p>Doce fallos de feed y stories. Casi todos se ven bien en el archivo a tamaño completo y desaparecen en el teléfono: por eso se prueban en miniatura.</p>
+          </div>
+          <div class="dt-fails">
+            <div class="dt-fail"><span class="fn">01</span><b>El logo como gancho</b><p>Logo gigante o cortinilla gráfica en lugar del mensaje. El logo va arriba, a su tamaño de manual.</p></div>
+            <div class="dt-fail"><span class="fn">02</span><b>Titular que no sobrevive</b><p>En el teléfono, el lienzo se ve a un 36 % de su tamaño. Título en Mikro ≥ 64 px; ideal, 90-110 px en 4:5.</p></div>
+            <div class="dt-fail"><span class="fn">03</span><b>Muro de texto</b><p>Párrafos y varias ideas. Titular de 3-7 palabras y apoyo de 15-25.</p></div>
+            <div class="dt-fail"><span class="fn">04</span><b>Contraste bajo 4,5:1</b><p>Blanco sobre verde #00BF68 da 2,4:1: prohibido. Sobre el verde, el texto va en Negro P150.</p></div>
+            <div class="dt-fail"><span class="fn">05</span><b>Texto sobre la cara</b><p>El titular cruza ojos, boca o manos, o cae sobre ruido. Scrim o banda sólida.</p></div>
+            <div class="dt-fail"><span class="fn">06</span><b>Dos focos o fondo que compite</b><p>Dos titulares del mismo peso o una foto brillante detrás del texto. Un solo foco.</p></div>
+            <div class="dt-fail"><span class="fn">07</span><b>Zona segura ignorada</b><p>Texto pegado al borde. 60 px por lado en 4:5; en 9:16, entre y=270 y y=1250.</p></div>
+            <div class="dt-fail"><span class="fn">08</span><b>CTA bajo la interfaz</b><p>En stories y reels, la acción cae bajo el campo de respuesta. Va por encima de y=1250.</p></div>
+            <div class="dt-fail"><span class="fn">09</span><b>Reescalar de 4:5 a 9:16</b><p>El mismo archivo estirado o recortado. Se recompone con la escala del formato.</p></div>
+            <div class="dt-fail"><span class="fn">10</span><b>Fuentes fuera del manual</b><p>Solo Mikro (Bold, Black) y Poppins (Regular, Medium, Bold). Máximo cuatro tamaños más legales.</p></div>
+            <div class="dt-fail"><span class="fn">11</span><b>Acción ambigua o doble</b><p>«Más información» no es una acción, y dos llamadas valen cero. Un verbo y un objeto.</p></div>
+            <div class="dt-fail"><span class="fn">12</span><b>Pauta sin Vigilada</b><p>El sello Vigilada MinEducación es obligatorio en toda pieza pautada, visible y legible.</p></div>
+          </div>
+          <div class="dt-table">
+            <table>
+              <thead><tr><th>Diagnóstico rápido</th><th>Causa probable</th><th>Qué cambiar primero</th></tr></thead>
+              <tbody>
+                <tr><td><b>No se detiene</b></td><td>La mancha dominante</td><td>Un detonante claro frente al feed; fuera la cortinilla y el degradado decorativo.</td></tr>
+                <tr><td><b>Se detiene y no se lee</b></td><td>Contraste y tamaño</td><td>4,5:1 en el peor píxel; titular de 90-110 px y 3-7 palabras.</td></tr>
+                <tr><td><b>Se lee y no se recuerda como Ean</b></td><td>Jerarquía y activo</td><td>Un solo foco con más aire; activo distintivo Ean visible desde el inicio.</td></tr>
+                <tr><td><b>Se recuerda y no se actúa</b></td><td>La acción</td><td>Un verbo y un objeto dentro de la zona segura; una sola llamada en toda la pieza.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 06 JERARQUÍA Y TIPOGRAFÍA -->
+        <section class="dt-panel" data-dt="dt07" aria-label="Jerarquía y tipografía" hidden>
+          <div class="dt-lead">
+            <span class="eyebrow">01 · Detener · Jerarquía</span>
+            <h3>Tamaño, peso y aire. Un solo foco<span class="dot">.</span></h3>
+            <p>La jerarquía se construye con tamaño, peso y espacio, no con más colores ni más fuentes. Si dos textos miden parecido, no hay jerarquía: hay dos textos. El nivel superior debería coincidir con un category entry point.</p>
+          </div>
+          <div class="dt-table wide">
+            <table>
+              <thead><tr><th>Nivel</th><th>Fuente y peso</th><th>4:5 · Tamaño</th><th>Mínimo Ean</th><th>Palabras</th><th>Líneas</th></tr></thead>
+              <tbody>
+                <tr><td><b>Título</b></td><td>Mikro Black o Bold</td><td class="num">90-110 px</td><td class="num">64 px</td><td class="num">3-7</td><td class="num">≤ 2</td></tr>
+                <tr><td><b>Titular secundario</b></td><td>Poppins Bold</td><td class="num">54-60 px</td><td class="num">36 px</td><td class="num">6-10</td><td class="num">≤ 2</td></tr>
+                <tr><td><b>Apoyo</b></td><td>Poppins Regular o Medium</td><td class="num">38-40 px</td><td class="num">28 px</td><td class="num">15-25</td><td class="num">≤ 3</td></tr>
+                <tr><td><b>CTA</b></td><td>Poppins Bold</td><td class="num">40-48 px</td><td class="num">32 px</td><td class="num">2-4</td><td class="num">1</td></tr>
+                <tr><td><b>Legales y Vigilada</b></td><td>Poppins Regular</td><td class="num">20-28 px</td><td class="num">20 px</td><td class="num">—</td><td class="num">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="font-size:13px;margin:-8px 0 0">Tamaños en píxeles de un lienzo de 1080 px de ancho. Los mínimos son de referencia aprobada: se ajustan si una prueba en celular muestra que no se leen.</p>
+          <div class="dt-grid2">
+            <div class="dt-card"><b>Las reglas</b><ul><li><b>Salto mínimo de 1,4×</b> entre niveles contiguos de texto; por debajo, parecen el mismo nivel.</li><li><b>Máximo cuatro niveles visibles</b> (título, secundario, apoyo, CTA) más legales.</li><li><b>Texto en no más del 20-25 % del área;</b> el foco recibe el doble de aire que cualquier otro elemento.</li><li><b>Una sola cifra de prueba,</b> con fuente, año y denominador.</li></ul></div>
+            <div class="dt-card"><b>Un solo acento</b><p><b>Efecto de aislamiento (von Restorff):</b> el elemento distinto se recuerda más. Dos o tres acentos se anulan. Un color de acento por pieza, en una sola cosa: la palabra clave, la cifra o el botón.</p><b style="margin-top:4px">Ritmo de serie</b><p>Alternar densidad entre piezas de una serie: portada densa, cita, dato, cierre tipográfico. Tres piezas con el mismo fondo y layout se leen como plantilla.</p></div>
+          </div>
+          <div class="dt-scale" aria-label="Escalera tipográfica de proporción 1,5"><span class="s1">Aa</span><span class="s2">Aa</span><span class="s3">Aa</span><span class="s4">Aa</span><small>135 display · 90 título · 60 secundario · 40 apoyo. Escalera de 1,5×. El salto de 90 a 60 separa «título» de «nota»; a 1,2× la pieza se lee como un párrafo con énfasis.</small></div>
+
+          <div class="dt-lead" style="margin-top:8px">
+            <span class="eyebrow">01 · Detener · Tipografía</span>
+            <h3>Mikro para la frase. Poppins para todo lo demás<span class="dot">.</span></h3>
+            <p>Dos familias y ninguna más. Mikro (Bold, Black) solo en la frase principal o en una cifra; Poppins (Regular, Medium, Bold) en todo lo demás. Si Mikro no está disponible, se sustituye por Poppins Bold o Black y se declara.</p>
+          </div>
+          <div class="dt-grid2">
+            <div class="dt-card" style="gap:4px"><span class="eyebrow">Marca Ean</span><span style="font-family:'Mikro',var(--font);font-weight:900;font-size:56px;line-height:1;color:var(--ink)">Aa Mikro</span><p>Bold y Black. Solo en la frase principal o en una cifra.</p></div>
+            <div class="dt-card" style="gap:4px"><span class="eyebrow">Complementaria</span><span style="font-weight:400;font-size:56px;line-height:1;color:var(--ink)">Aa Poppins</span><p>Regular, Medium y Bold. Todo lo demás: apoyo, CTA, legales.</p></div>
+          </div>
+          <div class="dt-table wide">
+            <table>
+              <thead><tr><th>Rol</th><th>4:5 · 1080×1350</th><th>1:1 · 1080×1080</th><th>9:16 · 1080×1920</th><th>16:9 · 1920×1080</th><th>Interlineado</th></tr></thead>
+              <tbody>
+                <tr><td><b>Display</b> <span class="sub">palabra sola</span></td><td class="num">135-150</td><td class="num">135</td><td class="num">150-162</td><td class="num">130-150</td><td class="num">0,88-0,95</td></tr>
+                <tr><td><b>Título</b></td><td class="num">90-110</td><td class="num">90-100</td><td class="num">108-112</td><td class="num">110-130</td><td class="num">0,94-0,98</td></tr>
+                <tr><td><b>Titular secundario</b></td><td class="num">54-60</td><td class="num">54-60</td><td class="num">66-72</td><td class="num">56-64</td><td class="num">1,05-1,10</td></tr>
+                <tr><td><b>Apoyo</b></td><td class="num">38-40</td><td class="num">36-40</td><td class="num">44-48</td><td class="num">40-44</td><td class="num">1,25-1,40</td></tr>
+                <tr><td><b>CTA</b></td><td class="num">40-48</td><td class="num">36-44</td><td class="num">44-56</td><td class="num">36-44</td><td class="num">1,00-1,20</td></tr>
+                <tr><td><b>Legales</b></td><td class="num">20-28</td><td class="num">20-28</td><td class="num">20-32</td><td class="num">20-28</td><td class="num">1,30-1,40</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="dt-note">Todos los valores respetan los mínimos Ean. Lámina de carrusel: título 64-72, cuerpo 32-40, numeración 28. <b>El mismo tamaño en otro formato es un error, no una decisión.</b></div>
+          <div class="dt-grid3">
+            <div class="dt-card"><b>Tracking e interlineado</b><p>Hasta 40 px: tracking 0. Desde 90 px: −0,02 a −0,04 em. Etiquetas en altas: +0,05 a +0,12 em. Cuerpo con interlineado de 1,3-1,45.</p></div>
+            <div class="dt-card"><b>Capacidad de línea</b><p>Con 960 px útiles (60 px de zona segura por lado) y unos 0,52 em por carácter caben ≈ 20 caracteres a 90 px, 30 a 60 px y 46 a 40 px. Si no cabe, se acorta el texto, no la letra.</p></div>
+            <div class="dt-card"><b>Prueba de estrés</b><p>Escribir el nombre de programa más largo a tamaño de título en el ancho útil real. Ejemplo: «Especialización en Inteligencia Comercial y de Mercadeo». Si no cabe en dos líneas, se usa un nombre corto aprobado.</p></div>
+          </div>
+          <div class="dt-grid2">
+            <div class="dt-note"><b>Prohibido.</b> Otras familias, mono o serif. Pesos Light o Thin. Altas sostenidas en párrafos. Texto justificado. Versalitas falsas. Letras deformadas o estiradas.</div>
+            <div class="dt-note dark"><b>Pantalla, no lienzo.</b> Un teléfono muestra el lienzo de 1080 px a unos 390 px de ancho: ×0,36. Un cuerpo de 28 px se ve a ≈ 10 px. Por eso se prueba en el teléfono.</div>
+          </div>
+        </section>
+
+        <!-- 07 COLOR E IMAGEN -->
+        <section class="dt-panel" data-dt="dt08" aria-label="Color e imagen" hidden>
+          <div class="dt-lead">
+            <span class="eyebrow">01 · Detener · Color y contraste</span>
+            <h3>El color no decora: decide si se lee<span class="dot">.</span></h3>
+            <p>La paleta la define la unidad que firma; la proporción, el tipo de pieza. HEX oficiales, sin aproximaciones.</p>
+          </div>
+          <div class="dt-pal">
+            <div class="dt-unit"><div class="sw"><i style="background:#00BF68"></i><i style="background:#2D2E2F"></i></div><div class="u"><b>Institucional / pregrado</b><span>#00BF68 · #2D2E2F</span></div></div>
+            <div class="dt-unit"><div class="sw"><i style="background:#0033A3"></i><i style="background:#9FE0E6"></i></div><div class="u"><b>Posgrado</b><span>#0033A3 · #9FE0E6</span></div></div>
+            <div class="dt-unit"><div class="sw"><i style="background:#0033A3"></i><i style="background:#F9B122"></i></div><div class="u"><b>Regiones</b><span>#0033A3 · #F9B122</span></div></div>
+            <div class="dt-unit"><div class="sw"><i style="background:#562B9A"></i><i style="background:#9FE0E6"></i></div><div class="u"><b>Internacional</b><span>#562B9A · #9FE0E6</span></div></div>
+            <div class="dt-unit"><div class="sw"><i style="background:#7CEBC0"></i><i style="background:#334786"></i></div><div class="u"><b>Ed. Continua</b><span>#7CEBC0 · #334786</span></div></div>
+            <div class="dt-unit"><div class="sw"><i style="background:#280A55"></i><i style="background:#C8FA1E"></i></div><div class="u"><b>Ean Virtual</b><span>#280A55 · #C8FA1E</span></div></div>
+          </div>
+          <div class="dt-table">
+            <table>
+              <thead><tr><th>Combinación</th><th>Ratio</th><th>Uso</th></tr></thead>
+              <tbody>
+                <tr><td>Negro P150 sobre blanco</td><td class="num">18,1</td><td class="ok">✓ todo</td></tr>
+                <tr><td>Blanco sobre Negro 100</td><td class="num">13,6</td><td class="ok">✓ todo</td></tr>
+                <tr><td>Negro P150 sobre verde #00BF68</td><td class="num">7,5</td><td class="ok">✓ todo</td></tr>
+                <tr><td>Blanco sobre verde #00BF68</td><td class="num">2,4</td><td class="no">✗ prohibido</td></tr>
+                <tr><td>Verde P150 #008F4E sobre blanco</td><td class="num">4,2</td><td class="no">✗ texto normal · <span class="ok">✓ grande</span></td></tr>
+                <tr><td>Blanco sobre azul #0033A3</td><td class="num">10,5</td><td class="ok">✓ todo</td></tr>
+                <tr><td>Negro P150 sobre amarillo #F9B122</td><td class="num">9,8</td><td class="ok">✓ todo</td></tr>
+                <tr><td>Amarillo #C8FA1E sobre azul B #280A55</td><td class="num">13,6</td><td class="ok">✓ todo</td></tr>
+                <tr><td>Gris P40 #A1A2A2 sobre blanco</td><td class="num">2,6</td><td class="no">✗ texto</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="font-size:13px;margin:-8px 0 0">Ratios calculados con la fórmula de luminancia relativa de WCAG 2.2. Mínimos: 4,5:1 para texto normal y 3:1 para texto grande y elementos gráficos con información.</p>
+          <div class="dt-grid3">
+            <div class="dt-card"><b>Texto grande se mide en pantalla</b><p>WCAG llama grande al texto de ≥ 24 px en pantalla (≥ 18,7 px en negrita). Con el factor ×0,36, eso equivale a ≈ 66 px del lienzo (≈ 52 px en negrita). Todo lo que esté por debajo exige 4,5:1.</p></div>
+            <div class="dt-card"><b>Proporción</b><p>Institucional: 60 % blanco, 30 % verde y 10 % negro. Pauta de oferta: sin proporción fija, pero el primario de la unidad debe reconocerse. Ean Virtual: 50 / 20 / 20 / 10.</p></div>
+            <div class="dt-card"><b>Texto sobre fotografía</b><p>Se mide el peor caso, no el promedio. Un velo negro del 55 % sobre blanco puro deja el texto blanco en 4,8:1. La banda sólida en Negro 100 es la opción más segura en video. El color nunca es el único portador de significado (WCAG 1.4.1).</p></div>
+          </div>
+
+          <div class="dt-lead" style="margin-top:8px">
+            <span class="eyebrow">01 · Detener · Imagen</span>
+            <h3>Si la foto podría ser de otra universidad, no está trabajando<span class="dot">.</span></h3>
+            <p>El estándar documental: una persona real haciendo algo real. Lente de 35-50 mm, apertura f/2-2,8, luz natural, sin flash. El texto vive en la sombra y nunca cruza ojos, boca ni manos. La diversidad se resuelve con personas concretas.</p>
+          </div>
+          <div class="dt-grid2">
+            <div class="dt-card"><b>Ocho reglas de imagen</b><ul><li>Acción antes que pose: medir, escribir, conversar, construir.</li><li>Fondo con información: ventana, libros, taller, pizarra, campus vivo.</li><li>Luz natural o cálida; nada de azul corporativo ni HDR.</li><li>Zona calmada en la parte superior si la imagen lleva texto encima.</li><li>Manos y objetos abajo, donde no compiten con el texto.</li><li>Un ajuste común de color para toda la campaña.</li><li>Grano ligero para unificar foto y gráfica.</li><li>Nada de banco: si se puede comprar, la puede usar cualquiera.</li></ul></div>
+            <div class="dt-card"><span class="dt-tag mk">Marca Ean · Personas e IA</span><b>Ninguna persona real sin autorización</b><ul><li>Ninguna persona real aparece sin autorización de uso de imagen.</li><li>Personajes generados con IA: con la etiqueta de IA de la plataforma, sin cara ni voz de una persona real y sin presentarse como estudiante o graduado ni contar resultados personales.</li><li>El logo, los sellos y Meli nunca se generan con IA: se deja el espacio marcado y se ponen los archivos oficiales en postproducción.</li><li>Si la imagen es generada, revisar dedos, dientes, gafas y pantallas.</li></ul></div>
+          </div>
+          <div class="dt-note green"><b>La prueba de la foto.</b> Tapar el logo y cambiar la foto por la de otra organización. Si el mensaje sigue igual de creíble, la imagen era decorativa.</div>
+        </section>
+
+        <!-- 08 FORMATOS Y LAYOUT -->
+        <section class="dt-panel" data-dt="dt09" aria-label="Formatos y layout" hidden>
+          <div class="dt-lead">
+            <span class="eyebrow">01 · Detener · Formatos</span>
+            <h3>No se reescala: se recompone<span class="dot">.</span></h3>
+            <p>Cada formato tiene su zona segura y su presupuesto de palabras. El mensaje no cambia; cambia la composición.</p>
+          </div>
+          <div class="dt-table wide">
+            <table>
+              <thead><tr><th>Formato</th><th>Medida</th><th>Zona segura · Marca Ean</th><th>Uso</th></tr></thead>
+              <tbody>
+                <tr><td><b>4:5</b></td><td class="num">1080 × 1350</td><td>60 px por lado (útil 960 × 1230). Recomendado para pauta.</td><td>Feed de Instagram y Facebook</td></tr>
+                <tr><td><b>1:1</b></td><td class="num">1080 × 1080</td><td>60 px por lado. La grilla del perfil recorta 135 px por lado: lo clave en los 810 px centrales.</td><td>Feed, carrusel, LinkedIn</td></tr>
+                <tr><td><b>9:16</b></td><td class="num">1080 × 1920</td><td>270 arriba, 670 abajo, 65 izquierda, 140 derecha (útil 875 × 980). Solo stories: 250 arriba y 340 abajo.</td><td>Stories, Reels, TikTok, Shorts</td></tr>
+                <tr><td><b>16:9</b></td><td class="num">1920 × 1080</td><td>96 px a los lados y 54 arriba y abajo.</td><td>YouTube, pantallas</td></tr>
+                <tr><td><b>1,91:1</b></td><td class="num">1080 × 566</td><td>45 px por lado; texto corto y grande.</td><td>Anuncios con enlace</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="dt-grid2">
+            <div class="fz-visual" style="background:var(--soft);border-radius:20px 0 20px 0;padding:18px;display:flex;align-items:center;justify-content:center;min-height:300px">
+              <svg viewBox="-6 -6 1092 1932" role="img" aria-label="Formato 9:16 con zona segura entre 270 y 1250 píxeles" style="width:auto;height:300px;max-width:100%;font-family:inherit">
+                <rect x="0" y="0" width="1080" height="1920" rx="18" fill="#FFFFFF" stroke="#151617" stroke-width="4"/>
+                <rect x="0" y="0" width="1080" height="270" fill="#f3c7cb"/>
+                <rect x="0" y="1250" width="1080" height="670" fill="#f3c7cb"/>
+                <rect x="940" y="270" width="140" height="980" fill="#d7d1f6"/>
+                <rect x="65" y="270" width="875" height="980" fill="#F2F2F2" stroke="#00bf68" stroke-width="8"/>
+                <text x="502" y="730" font-size="62" font-weight="700" fill="#008f4e" text-anchor="middle">ZONA SEGURA</text>
+                <text x="502" y="820" font-size="54" font-weight="600" fill="#151617" text-anchor="middle">875 × 980 px</text>
+                <text x="540" y="135" font-size="56" font-weight="600" fill="#151617" text-anchor="middle">270 px · interfaz</text>
+                <text x="540" y="1600" font-size="56" font-weight="600" fill="#151617" text-anchor="middle">670 px · 35 % inferior</text>
+                <text x="1010" y="760" font-size="48" font-weight="600" fill="#151617" text-anchor="middle" transform="rotate(90 1010 760)">140 px · botones</text>
+              </svg>
+            </div>
+            <div class="dt-card"><b>Cómo pasar de un formato a otro</b><ul><li><b>1.</b> Se conserva el titular y se recomponen el apoyo y la prueba: cambia el presupuesto de palabras.</li><li><b>2.</b> Se recalcula la escala con la tabla tipográfica. Nunca se reescala la pieza completa.</li><li><b>3.</b> Se vuelve a probar en miniatura y en la vista previa nativa de cada red.</li></ul><p style="margin-top:4px"><b>Criterio:</b> las especificaciones de las plataformas cambian: confirmar las vigentes de Meta, TikTok y LinkedIn antes de cada campaña. En carrusel, todas las láminas con el mismo ratio.</p></div>
+          </div>
+
+          <div class="dt-lead" style="margin-top:8px">
+            <span class="eyebrow">01 · Detener · Layout</span>
+            <h3>Diez formas de componer lo mismo<span class="dot">.</span></h3>
+            <p>Retícula de 6 columnas de 140 px con medianil de 24 px sobre 960 px útiles en 4:5. Constantes: retícula, escala y paleta de la unidad. Variables: arquetipo, eje de composición y tratamiento de imagen.</p>
+          </div>
+          <div class="dt-table wide">
+            <table>
+              <thead><tr><th>#</th><th>Arquetipo</th><th>Función</th><th>Medidas clave</th><th>Cuándo</th></tr></thead>
+              <tbody>
+                <tr><td class="num">01</td><td><b>Portada de carrusel</b></td><td>Prometer algo que se cumple en las láminas</td><td>Título 90-135 px; menos de 10 palabras; logo arriba; «Desliza» a 36 px</td><td>Todo carrusel</td></tr>
+                <tr><td class="num">02</td><td><b>Full-bleed documental</b></td><td>Humanizar con un rostro y una frase</td><td>Degradado a negro en el tercio inferior; texto en la sombra</td><td>Historias</td></tr>
+                <tr><td class="num">03</td><td><b>Dato en banda</b></td><td>Una cifra en menos de un segundo</td><td>Cifra en Mikro, 180-240 px; fuente, año y n a ≥ 20 px</td><td>Prueba numérica</td></tr>
+                <tr><td class="num">04</td><td><b>Testimonio</b></td><td>Cambiar el eslogan por una voz real</td><td>Cita de 56-72 px y 12-18 palabras; retrato; persona real con autorización</td><td>Prueba social</td></tr>
+                <tr><td class="num">05</td><td><b>Ficha split 60/40</b></td><td>Qué es, cuánto dura, cómo se cursa</td><td>Foto en el 60 %; máximo 3 datos en el 40 %</td><td>Programa</td></tr>
+                <tr><td class="num">06</td><td><b>Bento</b></td><td>Explicar en módulos sin párrafos</td><td>1:1: 3×3 casillas de 296 px; 4:5: 3×4. Una casilla héroe de 2×2</td><td>Beneficios, malla</td></tr>
+                <tr><td class="num">07</td><td><b>Póster tipográfico</b></td><td>Impacto puro</td><td>Palabra de 220-300 px en Mikro; un solo efecto</td><td>Lanzamiento, fecha límite</td></tr>
+                <tr><td class="num">08</td><td><b>Story vertical</b></td><td>Capturar y llevar a la acción</td><td>Gancho de 108-162 px; texto entre y=270 y y=1250</td><td>Stories, reels</td></tr>
+                <tr><td class="num">09</td><td><b>Lámina de desarrollo</b></td><td>Una idea por lámina</td><td>Título 64-72; cuerpo 32-40; 10-20 palabras; numeración visible</td><td>Carrusel informativo</td></tr>
+                <tr><td class="num">10</td><td><b>Cierre</b></td><td>Una sola acción y la firma</td><td>CTA de 48-56 px; slogan + QS; Vigilada en pauta</td><td>Final de serie o video</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="dt-grid2">
+            <div class="dt-note"><b>Coherencia sin plantilla.</b> Una serie se lee como serie por la misma retícula, la misma escala y el mismo tratamiento de imagen, no por repetir el layout.</div>
+            <div class="dt-note dark"><b>Romper la retícula una vez.</b> El gesto expresivo (una palabra que sangra, una foto rotada) funciona porque el resto está ordenado. Dos o tres rupturas son ruido. El logo y los sellos nunca participan del gesto.</div>
+          </div>
+
+          <div class="dt-lead" style="margin-top:8px">
+            <span class="eyebrow">01 · Detener · Especímenes</span>
+            <h3>Seis especímenes, con marca y sin datos inventados<span class="dot">.</span></h3>
+            <p>Esquemas en 4:5, no plantillas finales. Los datos y las citas son marcadores: se reemplazan por información real con fuente y autorización. Mikro se representa con Poppins Black.</p>
+          </div>
+          <div class="dt-specs">
+            <figure class="dt-spec">
+              <div class="frame">
+                <div class="lg"><span>LOGOTIPO EAN</span><span class="num">01 / 08</span></div>
+                <div class="big" style="margin-top:18px">ELIGE<br>SIN<br>EQUIVOCARTE<span class="dot">.</span></div>
+                <div class="sm" style="margin-top:10px">Cinco preguntas antes de inscribirte.</div>
+                <div class="sp"><span class="num">DESLIZA →</span><span class="pillx">VIGILADA MINEDUCACIÓN</span></div>
+              </div>
+              <figcaption><b>A · Portada de carrusel.</b> Logo arriba, promesa como beneficio y numeración. Negro 100 y verde.</figcaption>
+            </figure>
+            <figure class="dt-spec">
+              <div class="frame green">
+                <div class="lg"><span>LOGOTIPO EAN</span><span class="num">02 / 08</span></div>
+                <div class="mid" style="margin-top:16px">EMPLEABILIDAD</div>
+                <div class="big" style="font-size:clamp(40px,6vw,58px);margin:2px 0 6px">[ 00 % ]</div>
+                <div class="sm">de los graduados [ resultado medido ].</div>
+                <div class="sp"><span class="num">Fuente: [ entidad · año · n = ___ ]</span><span class="pillx">VIGILADA MINEDUCACIÓN</span></div>
+              </div>
+              <figcaption><b>B · Dato en banda.</b> Texto negro sobre verde (7,5:1). Sin fuente, año y n, no se publica.</figcaption>
+            </figure>
+            <figure class="dt-spec">
+              <div class="frame photo">
+                <img src="img/eco/eco-37.jpg" alt="Graduado con toga y birrete en la ceremonia" loading="lazy">
+                <div class="ov">
+                  <div class="lg" style="margin-bottom:10px"><span>LOGOTIPO EAN</span><span class="num">03 / 08</span></div>
+                  <div class="mid" style="font-size:clamp(15px,1.8vw,19px);font-weight:700;line-height:1.3">«[ Cita real, 12-18 palabras, con autorización escrita ]»</div>
+                  <div class="sm" style="margin-top:8px;opacity:.85">[ NOMBRE A. · GRADUADO 20XX ]</div>
+                </div>
+              </div>
+              <figcaption><b>C · Testimonio.</b> Solo persona real con autorización. Nunca un avatar de IA como graduado.</figcaption>
+            </figure>
+            <figure class="dt-spec">
+              <div class="frame blue">
+                <div class="lg"><span>POSGRADO · [ AÑO ]</span></div>
+                <div class="big" style="margin-top:auto;font-size:clamp(34px,5vw,46px)">PIDE<br>MÁS<span class="dot" style="color:var(--green)">.</span></div>
+                <div class="sp"><span class="sm">[ MES ] · [ __ ] CUPOS</span><span class="pillx" style="background:#FFFFFF;color:#0033A3">APLICA</span></div>
+              </div>
+              <figcaption><b>D · Póster tipográfico.</b> Paleta de posgrado: blanco sobre azul #0033A3 (10,5:1).</figcaption>
+            </figure>
+            <figure class="dt-spec">
+              <div class="frame">
+                <div class="lg"><span>LOGOTIPO EAN</span><span class="num">05 / 08</span></div>
+                <div class="mid" style="margin-top:16px">Revisa la carga académica real</div>
+                <div class="sm" style="margin-top:8px">Pregunta por horas semanales, no por créditos: dos programas con los mismos créditos pueden pedir tiempos distintos.</div>
+                <div class="sp"><span class="num">05 / 08</span><span class="pillx">VIGILADA MINEDUCACIÓN</span></div>
+              </div>
+              <figcaption><b>E · Lámina de desarrollo.</b> Una idea, 10-20 palabras, numeración y un gráfico simple.</figcaption>
+            </figure>
+            <figure class="dt-spec">
+              <div class="frame dark">
+                <div class="lg"><span>LOGOTIPO EAN</span><span class="num">ÚLTIMA LÁMINA</span></div>
+                <div class="big" style="margin-top:16px;font-size:clamp(30px,4.4vw,42px)">APLICA<br>ANTES DEL<br>[ DD MMM ]</div>
+                <div class="sp"><span class="pillx" style="background:var(--green);color:var(--ink)">AGENDA TU ASESORÍA</span><span class="sm">LOGOTIPO + SLOGAN + QS · VIGILADA</span></div>
+              </div>
+              <figcaption><b>F · Cierre.</b> Orden Ean: CTA, slogan con QS y Vigilada. Una sola acción.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 09 VOLVER -->
+        <section class="dt-panel" data-dt="dt10" aria-label="02 Volver" hidden>
+          <div class="dt-dark">
+            <span class="dt-tag ev">Imán de engagement</span>
+            <h3 class="mikro" style="font-size:clamp(40px,5.4vw,68px);line-height:.92">02 Volver.<br>Que quieran volver a esta pieza<span class="dot">.</span></h3>
+            <p>Un imán de engagement da una razón concreta para guardar, enviar o responder. No es «pedir interacción»: es ofrecer algo que merece conservarse o que dice algo de quien lo comparte.</p>
+          </div>
+          <div class="dt-grid3">
+            <div class="dt-card"><span class="dt-tag cr">Guardar</span><b>La pieza sirve después</b><p>Un paso a paso, una lista, una comparación, una plantilla. Es la señal de utilidad.</p></div>
+            <div class="dt-card"><span class="dt-tag cr">Enviar</span><b>Dice algo de quien la envía</b><p>O le sirve a otra persona concreta.</p></div>
+            <div class="dt-card"><span class="dt-tag cr">Responder</span><b>Una pregunta fácil de contestar</b><p>Una opinión que se puede defender o una experiencia que se puede contar.</p></div>
+          </div>
+          <div class="dt-note"><b>Evidencia.</b> El responsable de Instagram, Adam Mosseri, señaló en 2025 el tiempo de visualización, los «me gusta» y los envíos por alcance como las señales de mayor peso en la distribución. Diseñar para el envío ya no es opcional.</div>
+          <div class="dt-note dark"><b>Lo que no es un imán.</b> El «etiqueta a un amigo» vacío, el sorteo sin relación con el contenido y la pregunta retórica. Dan interacción de un día y no construyen audiencia.</div>
+
+          <div class="dt-lead" style="margin-top:8px">
+            <span class="eyebrow">02 · Volver · Mecánicas</span>
+            <h3>Siete mecánicas, dos por campaña<span class="dot">.</span></h3>
+            <p>Cada mecánica resuelve una razón distinta para interactuar y pide un formato distinto. Dos por campaña bastan; usarlas todas convierte el feed en un concurso.</p>
+          </div>
+          <div class="dt-table wide">
+            <table>
+              <thead><tr><th>Mecánica</th><th>Qué ofrece</th><th>Formato</th><th>Señal</th></tr></thead>
+              <tbody>
+                <tr><td><b>Utilidad guardable</b></td><td>Un paso a paso, una lista o una comparación que se consulta después</td><td>Carrusel de 6-10 láminas</td><td>Guardados ÷ alcance</td></tr>
+                <tr><td><b>Identidad compartible</b></td><td>Una frase que el lector querría que lo definiera y enviaría a alguien</td><td>Tipográfico 4:5</td><td>Envíos ÷ alcance</td></tr>
+                <tr><td><b>Conversación</b></td><td>Una pregunta concreta con dos o tres respuestas posibles</td><td>Reel o story</td><td>Comentarios y respuestas</td></tr>
+                <tr><td><b>Serie</b></td><td>Una promesa repetida: «el dato del martes», «una pregunta por semana»</td><td>Formato fijo</td><td>Seguimientos y retorno</td></tr>
+                <tr><td><b>Plantilla</b></td><td>Algo que se usa: checklist, calendario, guion</td><td>Carrusel + enlace o DM</td><td>Descargas y DM</td></tr>
+                <tr><td><b>Prueba social</b></td><td>Un caso real con nombre, resultado y contexto, con autorización</td><td>Documental o testimonio</td><td>Guardados y clics</td></tr>
+                <tr><td><b>Participación</b></td><td>Una decisión del público: encuesta, duelo de opciones</td><td>Story interactiva</td><td>Respuestas y retención</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="dt-grid3">
+            <div class="dt-card"><b>Por qué se guarda</b><p>Porque sirve después. El carrusel invita a deslizar y a volver. Si alguien lo guarda y no lo reabre, igual cumplió: el valor está en la promesa de utilidad.</p></div>
+            <div class="dt-card"><b>Por qué se envía</b><p>Porque es relevante para uno mismo o para alguien cercano: la persona que está decidiendo qué estudiar, el colega que busca posgrado.</p></div>
+            <div class="dt-card"><b>Por qué se comenta</b><p>Porque hay una pregunta fácil de responder, una postura que se puede tomar o una experiencia que contar. Mejor si el video abre con la pregunta.</p></div>
+          </div>
+          <div class="dt-note green"><b>El copy del imán.</b> La primera línea de la publicación es el segundo gancho: repite la promesa, no la explica. El cierre pide algo concreto («guárdalo para cuando compares programas», «envíaselo a quien está decidiendo») en lugar de «¿y tú qué opinas?».</div>
+
+          <div class="dt-lead" style="margin-top:8px">
+            <span class="eyebrow">02 · Volver · Carrusel</span>
+            <h3>Un carrusel es una secuencia, no un post largo<span class="dot">.</span></h3>
+          </div>
+          <div class="dt-flow" aria-label="Anatomía de un carrusel de ocho láminas">
+            <div class="dt-step hi"><span class="sn">01</span><b>Portada</b><span>Promesa</span></div>
+            <div class="dt-step"><span class="sn">02</span><b>Gancho</b><span>Segundo gancho</span></div>
+            <div class="dt-step"><span class="sn">03</span><b>Idea</b><span>Una por lámina</span></div>
+            <div class="dt-step"><span class="sn">04</span><b>Idea</b><span>10-20 palabras</span></div>
+            <div class="dt-step"><span class="sn">05</span><b>Idea</b><span>Con ejemplo</span></div>
+            <div class="dt-step"><span class="sn">06</span><b>Prueba</b><span>Cifra o caso</span></div>
+            <div class="dt-step"><span class="sn">07</span><b>Síntesis</b><span>Lo que queda</span></div>
+            <div class="dt-step hi"><span class="sn">08</span><b>Cierre</b><span>Una acción</span></div>
+          </div>
+          <div class="dt-grid3">
+            <div class="dt-card"><b>Portada</b><p>Una promesa que se cumpla en las láminas y que diga «esto te sirve». Beneficio, no tema. <b>Logo en esta lámina.</b></p></div>
+            <div class="dt-card"><b>Desarrollo</b><p>Una idea por lámina, 10-20 palabras, numeración visible y un gráfico o ejemplo. <b>Entre 6 y 10 láminas;</b> si necesita más, es una serie.</p></div>
+            <div class="dt-card"><b>Cierre</b><p>Una acción y, si aplica, la versión descargable o un recordatorio de guardar. <b>Cierre completo:</b> CTA, slogan con QS y Vigilada en pauta.</p></div>
+          </div>
+          <div class="dt-note"><b>Evidencia · confirmar vigencia.</b> Instagram puede volver a mostrar un carrusel desde la lámina siguiente a quien no interactuó: la lámina 2 debe funcionar como segundo gancho, no repetir la portada.</div>
+          <div class="dt-lead" style="margin-top:8px"><h3 style="font-size:24px">Diez fallos frecuentes<span class="dot">.</span></h3></div>
+          <div class="dt-fails">
+            <div class="dt-fail"><span class="fn">01</span><b>Tema, no beneficio</b><p>«Qué es el programa» describe; «cómo elegir sin equivocarte» promete.</p></div>
+            <div class="dt-fail"><span class="fn">02</span><b>Portada sin detonante</b><p>Titular genérico y fondo igual al feed.</p></div>
+            <div class="dt-fail"><span class="fn">03</span><b>Nada que guardar</b><p>Si no sirve mañana, no se guarda: hacerlo checklist o comparativa.</p></div>
+            <div class="dt-fail"><span class="fn">04</span><b>Un párrafo por lámina</b><p>Cuarenta palabras y tres ideas. Diez a veinte palabras, una idea.</p></div>
+            <div class="dt-fail"><span class="fn">05</span><b>Sin numeración</b><p>El lector no sabe cuánto falta. 01/08 en todas las láminas.</p></div>
+            <div class="dt-fail"><span class="fn">06</span><b>Lámina 2 desperdiciada</b><p>Saluda o repite la portada en lugar de abrir el contenido.</p></div>
+            <div class="dt-fail"><span class="fn">07</span><b>Cierre sin acción</b><p>Solo logo o «gracias». El cierre pide una cosa.</p></div>
+            <div class="dt-fail"><span class="fn">08</span><b>Tres llamadas</b><p>«Síguenos, comenta, guarda y descarga» es cero acciones.</p></div>
+            <div class="dt-fail"><span class="fn">09</span><b>Sistema que cambia</b><p>Fuentes, márgenes y color distintos por lámina. Retícula constante.</p></div>
+            <div class="dt-fail"><span class="fn">10</span><b>Cifra sin fuente</b><p>Un «+80 %» sin año ni base no se guarda: se duda. Y no se publica.</p></div>
+          </div>
+          <div class="dt-table">
+            <table>
+              <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Qué cambiar primero</th></tr></thead>
+              <tbody>
+                <tr><td><b>Se guarda poco</b></td><td>No hay utilidad futura</td><td>Checklist, comparativa o paso a paso; recordatorio de guardar en el cierre.</td></tr>
+                <tr><td><b>Se abandona en la lámina 3</b></td><td>Densidad, falta de progreso</td><td>10-20 palabras por lámina y numeración visible.</td></tr>
+                <tr><td><b>Se ve pero no se envía</b></td><td>No dice nada de quien lo comparte</td><td>Frase de identidad, caso con nombre o decisión para tomar partido.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="dt-lead" style="margin-top:8px">
+            <span class="eyebrow">02 · Volver · Copy y acción</span>
+            <h3>La frase también detiene<span class="dot">.</span></h3>
+          </div>
+          <div class="dt-table">
+            <table>
+              <thead><tr><th>Cinco fórmulas de titular</th><th>Ejemplo</th></tr></thead>
+              <tbody>
+                <tr><td><b>Verbo + objeto</b></td><td>«Dirige lo que todavía no existe»</td></tr>
+                <tr><td><b>Pregunta que incomoda</b></td><td>«¿Tu portafolio resiste 2027?»</td></tr>
+                <tr><td><b>Cifra + consecuencia</b></td><td>«[ __ ] meses para cambiar de rol»</td></tr>
+                <tr><td><b>Contraste</b></td><td>«No es un curso. Es un cambio de rol»</td></tr>
+                <tr><td><b>Segunda persona + tiempo</b></td><td>«Tu primer proyecto empieza el lunes»</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="dt-grid2">
+            <div class="dt-card"><span class="dt-tag mk">Marca Ean · Voz</span><b>«Graduados», nunca «egresados»</b><ul><li>«Ean», nunca «EAN». «Eanista».</li><li>Sin «#1», «único» ni salarios o rankings sin fuente verificable.</li><li>Slogan literal cuando se usa: «Somos la U. del emprendimiento sostenible.»</li><li>La firma de campaña va antes del slogan institucional, nunca en su lugar.</li><li>Precios: nunca en video.</li></ul></div>
+            <div class="dt-card"><b>Reglas de estilo</b><ul><li>Segunda persona y presente: «decides», «construyes».</li><li>Frases de 6-12 palabras; en gráfica no hay párrafos de 40.</li><li>Un beneficio concreto con cifra y fuente antes que tres adjetivos.</li><li>Una promesa por pieza: si la frase de recuerdo lleva «y», sobra algo.</li><li>Nada de mayúsculas sostenidas en frases largas ni de signos de exclamación múltiples.</li></ul></div>
+          </div>
+          <div class="dt-note"><b>La acción.</b> Un verbo y un objeto: «Agenda tu asesoría», «Descarga la guía», «Aplica antes del [ fecha ]». «Más información» no es una acción en el copy de la pieza. El botón nativo de la plataforma se elige aparte, según el objetivo de la campaña.</div>
+          <div class="dt-grid3">
+            <blockquote class="dt-quote" style="font-size:clamp(18px,2.2vw,24px)">«La gente no lee, escanea.»<br><span style="font-size:13px;font-weight:400;color:var(--ink-3)">Titular arriba, prueba en el medio y acción abajo.</span></blockquote>
+            <blockquote class="dt-quote" style="font-size:clamp(18px,2.2vw,24px)">«Un dato sin fuente es una opinión.»<br><span style="font-size:13px;font-weight:400;color:var(--ink-3)">Cifra, año y denominador. Si falta uno, no se publica.</span></blockquote>
+            <blockquote class="dt-quote" style="font-size:clamp(18px,2.2vw,24px)">«Dos llamadas a la acción son cero.»<br><span style="font-size:13px;font-weight:400;color:var(--ink-3)">La pieza pide una sola cosa; el resto va a la siguiente.</span></blockquote>
+          </div>
+          <div class="dt-note green"><b>Prueba de la frase.</b> Si el titular se lee en voz alta sin contexto y se entiende, funciona. Si necesita la imagen para tener sentido, es una descripción.</div>
+        </section>
+
+        <!-- 10 VIDEO Y MEDICIÓN -->
+        <section class="dt-panel" data-dt="dt11" aria-label="Video y medición" hidden>
+          <div class="dt-lead">
+            <span class="eyebrow">02 · Volver · Video</span>
+            <h3>El primer segundo lo decide todo<span class="dot">.</span></h3>
+            <p>En video el scroll stopper es literal: el primer fotograma contiene sujeto, texto y contraste. La marca está presente desde el inicio, sin cortinilla.</p>
+          </div>
+          <div class="dt-timeline" aria-label="Estructura de un video de 15 segundos">
+            <div class="dt-seg"><span class="t">0-2 s</span><b>Gancho + activo de marca</b></div>
+            <div class="dt-seg"><span class="t">2-6 s</span><b>Problema o idea</b></div>
+            <div class="dt-seg"><span class="t">6-10 s</span><b>Prueba</b></div>
+            <div class="dt-seg"><span class="t">10-12 s</span><b>Beneficio</b></div>
+            <div class="dt-seg"><span class="t">12-15 s</span><b>CTA + cierre de marca</b></div>
+          </div>
+          <div class="dt-grid3">
+            <div class="dt-card"><span class="dt-tag ev">6 segundos</span><b>0-2 gancho, 2-4 valor, 4-6 cierre</b><p>TikTok: el 90 % del impacto en recuerdo ocurre en los primeros 6 s.</p></div>
+            <div class="dt-card"><span class="dt-tag mk">15 segundos</span><b>El formato base: cierre de marca quieto en los últimos 3 s</b><p>Logo o activo en los primeros 3 s; cierre de marca en los últimos 3-5 s.</p></div>
+            <div class="dt-card"><span class="dt-tag cr">30 segundos</span><b>Desarrollo en tres bloques</b><p>Prueba social a cámara y cierre de marca de 3-5 s. Una o dos respiraciones en el centro.</p></div>
+          </div>
+          <div class="dt-grid2">
+            <div class="dt-card"><b>Ritmo</b><p>Un plano cada 0,8-1,5 s en el cuerpo; abrir y cerrar con planos algo más largos. Ni planos de 3-4 s en un feed que corta cada segundo, ni cortes cada 0,3 s sin respiro.</p></div>
+            <div class="dt-card"><b>Sonido</b><p>Mezcla en torno a −14 LUFS integrados y −1 dBTP, la voz 6-10 dB por encima de la música. El gancho puede ser sonoro, pero no estridente: un golpe agresivo al inicio invita a saltar.</p></div>
+            <div class="dt-card"><b>Texto en pantalla</b><p>Máximo 15 caracteres por segundo (unas 2-3 palabras). Una palabra suelta necesita al menos 0,5 s. Texto de animación a 12-15 caracteres por segundo.</p></div>
+            <div class="dt-card"><b>Exportación</b><p>Máster de 1080 × 1920, H.264, 30 fps, audio AAC de 48 kHz. La plataforma recomprime: revisar la vista previa en el teléfono antes de pautar. El grano se aplica antes de exportar.</p></div>
+          </div>
+          <div class="dt-grid2">
+            <div class="dt-card"><span class="dt-tag ev">Subtítulos, siempre</span><b>41 % de los videos no se entendía sin sonido</b><p>Los subtítulos subieron un 12 % el tiempo de visualización (Meta, 2016). WCAG 1.2.2 los exige en la web. En Poppins Bold o Medium, con fondo o sombra, a ≥ 44-56 px en 9:16 y en dos líneas como máximo.</p></div>
+            <div class="dt-note dark"><b>Nunca en video · Marca Ean.</b> Precios. Tampoco logo, sellos ni Meli generados con IA: se insertan los archivos oficiales en edición.</div>
+          </div>
+          <div class="dt-lead" style="margin-top:8px">
+            <span class="eyebrow">02 · Volver · Fallos de video</span>
+            <h3>Videos que nadie termina<span class="dot">.</span></h3>
+            <p>Doce fallos que explican por qué un video bien producido no pasa del segundo tres. Casi todos son de decisión, no de cámara.</p>
+          </div>
+          <div class="dt-fails">
+            <div class="dt-fail"><span class="fn">01</span><b>Cortinilla de entrada</b><p>El logo animado ocupa el lugar del gancho. La marca se integra en el plano, sin cortinilla.</p></div>
+            <div class="dt-fail"><span class="fn">02</span><b>Gancho tardío</b><p>Sujeto y texto entran al segundo 1,5. Deben estar en el primer fotograma.</p></div>
+            <div class="dt-fail"><span class="fn">03</span><b>Sin subtítulos</b><p>Sin sonido, una parte grande de la audiencia no entiende nada.</p></div>
+            <div class="dt-fail"><span class="fn">04</span><b>Texto en zona muerta</b><p>El CTA cae bajo la interfaz. En 9:16, todo entre y=270 y y=1250.</p></div>
+            <div class="dt-fail"><span class="fn">05</span><b>Ritmo plano</b><p>Planos de 3-4 s en un feed que corta cada segundo.</p></div>
+            <div class="dt-fail"><span class="fn">06</span><b>Ritmo histérico</b><p>Cortes cada 0,3 s sin respiro: no da tiempo a leer ni a registrar.</p></div>
+            <div class="dt-fail"><span class="fn">07</span><b>Frases ilegibles</b><p>Más de 15 caracteres por segundo o tres líneas en pantalla.</p></div>
+            <div class="dt-fail"><span class="fn">08</span><b>Horizontal recortado</b><p>Barras negras o sujeto decapitado. El vertical se compone en 9:16.</p></div>
+            <div class="dt-fail"><span class="fn">09</span><b>Hablar sin mostrar</b><p>Un primer plano estático de 15 s. Sin evidencia visual, la promesa no se cree.</p></div>
+            <div class="dt-fail"><span class="fn">10</span><b>Nada a la mitad</b><p>Tras el gancho no hay dato, giro ni prueba, y la retención se cae.</p></div>
+            <div class="dt-fail"><span class="fn">11</span><b>Cierre con tres acciones</b><p>Logo, «síguenos» y un enlace. Una acción, luego slogan y Vigilada.</p></div>
+            <div class="dt-fail"><span class="fn">12</span><b>Audio descuidado</b><p>Música sobre la voz, sin normalizar o con golpes al inicio.</p></div>
+          </div>
+          <div class="dt-table">
+            <table>
+              <thead><tr><th>Diagnóstico rápido</th><th>Causa probable</th><th>Qué cambiar primero</th></tr></thead>
+              <tbody>
+                <tr><td><b>Thumb-stop bajo</b></td><td>El primer fotograma</td><td>Sujeto, texto y contraste desde el frame 0; fuera la cortinilla.</td></tr>
+                <tr><td><b>Hold rate bajo</b></td><td>Ritmo y densidad</td><td>Un plano cada 0,8-1,5 s, subtítulos de dos líneas y un dato o giro a la mitad.</td></tr>
+                <tr><td><b>Recall sin linkage</b></td><td>Marca ausente o tardía</td><td>Activo de marca en los primeros 3 s y cierre de marca de 3-5 s.</td></tr>
+                <tr><td><b>CTR bajo</b></td><td>Oferta y cierre</td><td>Una acción con verbo y objeto, dentro de la zona segura, con 3 s de cierre quieto.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="dt-note"><b>La prueba que los detecta todos.</b> Ver el video en silencio, en el teléfono y a doble velocidad. Si sin sonido no se entiende, fallaron los subtítulos. Si a 2× no se lee, sobra texto. Si en el primer fotograma congelado no se sabe de qué va ni de quién es, falló el gancho.</div>
+
+          <div class="dt-lead" style="margin-top:8px">
+            <span class="eyebrow">03 · Medir</span>
+            <h3>Qué se mide y cuándo se cambia una pieza<span class="dot">.</span></h3>
+            <p>Antes de producir, se decide qué señal va a juzgar la pieza: guardado, envío, reproducción, clic o lead. El error más caro es el que no se puede medir.</p>
+          </div>
+          <div class="dt-grid2">
+            <div class="dt-card" style="background:var(--soft)"><b>Thumb-stop · ¿se detuvo?</b><p>Reproducciones de 3 s ÷ impresiones.</p></div>
+            <div class="dt-card" style="background:var(--soft)"><b>Hold rate · ¿sigue viendo?</b><p>ThruPlays ÷ reproducciones de 3 s.</p></div>
+            <div class="dt-card" style="background:var(--soft)"><b>Guardado y envío · ¿le sirve?</b><p>Guardados o envíos ÷ alcance.</p></div>
+            <div class="dt-card" style="background:var(--soft)"><b>CTR y CPL · ¿actúa?</b><p>Clics ÷ impresiones; inversión ÷ leads válidos.</p></div>
+          </div>
+          <div class="dt-grid2">
+            <div class="dt-card"><b>Cómo probar sin adivinar</b><ul><li><b>1.</b> Una variable por vez: gancho, foto, color o CTA. Si cambian dos, no se sabe cuál funcionó.</li><li><b>2.</b> De 3 a 5 variantes con la misma audiencia, el mismo presupuesto y las mismas fechas.</li><li><b>3.</b> Decidir por eventos, no por impresiones. Esperar al menos unos 100 eventos de la métrica comparada por variante (100 reproducciones de 3 s para thumb-stop, 100 clics para CTR). Con mil impresiones y un CTR del 1 % hay 10 clics: es ruido.</li><li><b>4.</b> Para CTR y costo por lead, usar la prueba A/B nativa de la plataforma, que reporta el nivel de confianza.</li><li><b>5.</b> Documentar la receta: qué gancho, layout y color ganaron, y en qué formato.</li></ul></div>
+            <div class="dt-card"><b>Reglas de corte</b><ul><li>Pausar la variante cuyo thumb-stop quede claramente por debajo de la línea base Ean de su formato, una vez alcanzado el umbral de eventos.</li><li>Rotar cuando sube la frecuencia y el CTR cae dos semanas seguidas: es fatiga creativa. No tocar la pieza que gana; se cambia la de menor rendimiento.</li><li>Comparar por costo por resultado, no por «me gusta».</li></ul></div>
+          </div>
+          <div class="dt-grid2">
+            <div class="dt-note"><b>Qué no decide.</b> Los «me gusta» no son la señal de decisión. Una pieza con menos CTR puede empatar en costo por resultado si su CPM es menor: un CTR 13 % más bajo con un CPM 15 % más bajo deja el costo por resultado prácticamente igual (calculado).</div>
+            <div class="dt-note dark"><b>Lo que se mide fuera de la plataforma.</b> Brand linkage, respuesta emocional y cobertura de CEP necesitan encuesta o estudio de marca: se programan por semestre, no por pieza.</div>
+          </div>
+        </section>
+
+        <!-- 11 PRODUCCIÓN Y FUENTES -->
+        <section class="dt-panel" data-dt="dt12" aria-label="Producción y fuentes" hidden>
+          <div class="dt-lead">
+            <span class="eyebrow">Producción · Checklist de salida</span>
+            <h3>Se marca antes de publicar<span class="dot">.</span></h3>
+            <p>Marca cada punto antes de subir la pieza. El progreso se guarda en este navegador.</p>
+          </div>
+          <div class="dt-progress">
+            <b id="dtCount">0 / 24</b>
+            <div class="bar" aria-hidden="true"><i id="dtBar"></i></div>
+            <span>puntos verificados</span>
+            <button type="button" class="dt-reset" id="dtReset">Reiniciar</button>
+          </div>
+          <div class="dt-checklist">
+            <div class="dt-checkcol">
+              <h4><i></i>Detener</h4>
+              <label class="dt-check"><input type="checkbox" data-ck="d1"><span>¿Hay un detonante claro y uno solo?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="d2"><span>¿La mancha dominante es el mensaje, no el logo?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="d3"><span>¿Se entiende en miniatura y desenfocada?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="d4"><span>¿Funciona en escala de grises?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="d5"><span>¿Todo el texto vive en la zona segura del formato?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="d6"><span>¿El contraste pasa 4,5:1 en el peor píxel?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="d7"><span>¿Hay un solo foco con el doble de aire?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="d8"><span>¿El titular tiene de 3 a 7 palabras?</span></label>
+            </div>
+            <div class="dt-checkcol">
+              <h4><i></i>Volver y actuar</h4>
+              <label class="dt-check"><input type="checkbox" data-ck="v1"><span>¿Qué razón concreta hay para guardarla?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="v2"><span>¿Qué diría alguien al enviársela a otra persona?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="v3"><span>¿La mecánica tiene un formato que la soporte?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="v4"><span>¿La primera línea del copy repite la promesa?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="v5"><span>¿Hay una sola acción, con verbo y objeto?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="v6"><span>¿La pieza pertenece a una serie reconocible?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="v7"><span>¿Está definida la señal que la juzga?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="v8"><span>¿Hay línea base para compararla?</span></label>
+            </div>
+            <div class="dt-checkcol">
+              <h4><i></i>Marca Ean</h4>
+              <label class="dt-check"><input type="checkbox" data-ck="m1"><span>¿Logo oficial, sin alterar, en negro o blanco y en su posición?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="m2"><span>¿Vigilada MinEducación en toda pieza pautada?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="m3"><span>¿HEX oficiales de la unidad que firma?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="m4"><span>¿Solo Mikro y Poppins, en pesos aprobados?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="m5"><span>¿Cada dato con fuente, año y denominador?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="m6"><span>¿Autorización de imagen de cada persona real?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="m7"><span>¿Etiqueta de IA y ningún avatar presentado como graduado?</span></label>
+              <label class="dt-check"><input type="checkbox" data-ck="m8"><span>¿«Graduados», «Ean» y slogan literal?</span></label>
+            </div>
+          </div>
+
+          <div class="dt-lead" style="margin-top:32px"><h3 style="font-size:24px">Brief de una página<span class="dot">.</span></h3></div>
+          <div class="dt-grid2 dt-brief">
+            <div class="dt-card"><b>Qué</b><p>El tema en una frase que quepa en un titular.</p></div>
+            <div class="dt-card"><b>Para quién</b><p>Una persona concreta y el momento en que verá la pieza.</p></div>
+            <div class="dt-card"><b>Qué debe hacer</b><p>Un verbo, un objeto y el canal donde ocurre.</p></div>
+            <div class="dt-card"><b>Prueba</b><p>La cifra o el caso, con fuente, año y denominador.</p></div>
+          </div>
+          <div class="dt-note"><b>Si falta un dato,</b> se deja un marcador visible ([ DATO ]) y se reporta: un número inventado arruina más piezas que una foto mala.</div>
+
+          <div class="dt-lead" style="margin-top:40px">
+            <span class="eyebrow">Referencias · Estado de cada fuente</span>
+            <h3>Fuentes, con su estado<span class="dot">.</span></h3>
+            <p>Esta revisión se hizo sin acceso web. Las fuentes primarias se reconocen por su contenido, pero antes de publicar la guía de uso hay que confirmar la URL y la fecha de cada una. Las cifras «por verificar» no se citan hacia afuera hasta entonces.</p>
+          </div>
+          <div class="dt-table wide">
+            <table>
+              <thead><tr><th>Fuente</th><th>Qué respalda en la guía</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td><b>Manual de Identidad Visual Ean 2026</b> y decisiones del 30-nov-2026</td><td>Logo, sellos, paletas, tipografía, zonas seguras, voz, datos, imagen e IA</td><td>Primaria interna</td></tr>
+                <tr><td><b>W3C · WCAG 2.2</b> (1.4.3, 1.4.1, 1.2.2)</td><td>Contraste, color como único portador, subtítulos</td><td>Primaria · ratios recalculados</td></tr>
+                <tr><td><b>Binet y Field, The Long and the Short of It</b>, IPA</td><td>31 % frente a 16 %: emocional frente a racional</td><td>Primaria · citar con año</td></tr>
+                <tr><td><b>Meta for Business (2016)</b></td><td>1,7 s / 2,5 s; 41 %; +12 % con subtítulos</td><td>Primaria · cifras de 2016</td></tr>
+                <tr><td><b>Meta · Centro de ayuda</b></td><td>Diferencia entre ad recall lift estimado y Brand Lift</td><td>Primaria · confirmar vigencia</td></tr>
+                <tr><td><b>TikTok for Business · Creative Codes</b></td><td>90 % del impacto en recuerdo en los primeros 6 s</td><td>Primaria</td></tr>
+                <tr><td><b>Adam Mosseri, Instagram (2025)</b></td><td>Envíos por alcance como señal; carrusel que vuelve a mostrarse</td><td>Primaria · confirmar vigencia</td></tr>
+                <tr><td><b>Ehrenberg-Bass Institute</b> (Romaniuk y otros)</td><td>Activos distintivos; category entry points</td><td>Primaria</td></tr>
+                <tr><td><b>Nielsen Norman Group</b> · squint test; Lindgaard y otros (2006)</td><td>Prueba de desenfoque; 50 ms solo como analogía</td><td>Primaria · uso acotado</td></tr>
+                <tr><td><b>Von Restorff (1933)</b>, efecto de aislamiento</td><td>Un solo acento por pieza</td><td>Primaria</td></tr>
+                <tr><td><b>Ipsos vía Marketing Week</b></td><td>≈ 15 % de activos «verdaderamente distintivos»</td><td>Por verificar</td></tr>
+                <tr><td><b>System1 y IPA / System1, Compound Creativity</b></td><td>Estrellas y cuota; efecto de la consistencia</td><td>Por verificar cifras</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="dt-note"><b>Retiradas de la guía.</b> Emplifi, Socialinsider y Buffer (12,4 %, +52 %, +76 %, 98 guardados, ×1,36) hasta verificarlas; blogs de proveedores (Adlibrary, Skaler, Superads, Superscale, Biddyco, Lunio, Kiin, Closely, TwelveLabs), reemplazados por la línea base Ean; Carnegie (90 % y 63 %) y Vital Design (86 %) hasta verificarlas; Gloria Mark (47 s) y NN/g «la atención se inclina a la izquierda», porque medían otra cosa; «mediana de 1,03 s en 1.334 planos», sin fuente.</div>
+          <div class="dt-dark">
+            <h3 class="mikro" style="font-size:clamp(28px,3.6vw,44px);line-height:1">Diseña para el primer medio segundo.<br>Construye para que quede la Ean<span class="dot">.</span></h3>
+            <p>Lo que detiene es una diferencia; lo que hace volver es una razón; lo que construye marca es que esa diferencia y esa razón se recuerden como Ean.</p>
+            <div class="row"><a class="btn green" href="recursos/detener-el-pulgar-guia-ean.pdf" download style="font-size:14px;padding:12px 20px">Descargar la guía completa · PDF</a></div>
+            <p style="font-size:12.5px;color:rgba(255,255,255,.55)">Versión corregida · diciembre de 2026 · 27 páginas. Corrección del documento «Detener el pulgar»: se unificaron métricas y cifras internas, se retiraron datos sin fuente o mal aplicados y se alinearon las reglas de diseño con el Manual de Identidad Visual Ean.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 08 ECOSISTEMA DE IMÁGENES -->
+<section id="imagenes" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Banco de imágenes · Nuevo portal web</span><h2>Ecosistema de imágenes<span class="dot">.</span></h2></div>
+      <p>Un banco modular para el nuevo portal: las imágenes no se diseñan para una landing aislada, sino para reutilizarse en portadas, banners, tarjetas y portadas de video.</p>
+    </div>
+
+    <div class="eco-intro">
+      <div class="eco-manifiesto">
+        <span class="eyebrow" style="color:rgba(255,255,255,.66)">Ecosistema transversal</span>
+        <p>Optimizar recursos y reducir la dependencia de piezas sueltas o saturadas mediante encuadres limpios y reutilizables. Cada familia se define por su intención, su insumo y su uso, no por una campaña concreta.</p>
+        <div class="stats">
+          <div><span class="n">45</span><span>imágenes</span></div>
+          <div><span class="n">5</span><span>familias</span></div>
+          <div><span class="n">4</span><span>usos: portada, banner, tarjeta y video</span></div>
+        </div>
+      </div>
+      <div class="eco-pdf">
+        <div class="doc"><i>PDF</i><div><b>Documento original</b><br><span>8 páginas con las fichas y el banco completo</span></div></div>
+        <a class="btn" href="recursos/ecosistema-de-imagenes-portal-web.pdf" download>Descargar el PDF</a>
+        <span>Versión optimizada para web · 15 MB</span>
+      </div>
+    </div>
+
+    <div class="eco-fams" aria-label="Familias del banco de imágenes">
+        <button type="button" class="eco-fam" data-cat="perfiles" aria-pressed="false">
+          <img src="img/eco/eco-05.jpg" alt="" loading="lazy">
+          <span class="b"><b>Perfiles y buyer persona</b><span>23 imágenes</span></span>
+        </button>
+        <button type="button" class="eco-fam" data-cat="campus" aria-pressed="false">
+          <img src="img/eco/eco-25.jpg" alt="" loading="lazy">
+          <span class="b"><b>Espacios del campus</b><span>7 imágenes</span></span>
+        </button>
+        <button type="button" class="eco-fam" data-cat="grupos" aria-pressed="false">
+          <img src="img/eco/eco-33.jpg" alt="" loading="lazy">
+          <span class="b"><b>Grupos en espacios tranquilos</b><span>5 imágenes</span></span>
+        </button>
+        <button type="button" class="eco-fam" data-cat="momentos" aria-pressed="false">
+          <img src="img/eco/eco-36.jpg" alt="" loading="lazy">
+          <span class="b"><b>Momentos reales</b><span>6 imágenes</span></span>
+        </button>
+        <button type="button" class="eco-fam" data-cat="detalle" aria-pressed="false">
+          <img src="img/eco/eco-43.jpg" alt="" loading="lazy">
+          <span class="b"><b>Planos detalle de la acción</b><span>4 imágenes</span></span>
+        </button>
+    </div>
+
+    <div class="eco-ficha" id="ecoFicha" aria-live="polite"></div>
+
+    <div class="eco-toolbar">
+      <div class="row" id="ecoChips" aria-label="Filtrar por familia">
+        <button type="button" class="pill" data-cat="todo" aria-pressed="true">Todo</button>
+        <button type="button" class="pill" data-cat="perfiles" aria-pressed="false">Perfiles · 23</button>
+        <button type="button" class="pill" data-cat="campus" aria-pressed="false">Campus · 7</button>
+        <button type="button" class="pill" data-cat="grupos" aria-pressed="false">Grupos · 5</button>
+        <button type="button" class="pill" data-cat="momentos" aria-pressed="false">Momentos · 6</button>
+        <button type="button" class="pill" data-cat="detalle" aria-pressed="false">Detalle · 4</button>
+      </div>
+      <span class="eco-count" id="ecoCount"></span>
+    </div>
+
+    <div class="eco-grid" id="ecoGrid">
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="1" data-src="img/eco/eco-01.jpg" data-alt="Retrato de estudio de un joven con chaqueta verde oliva" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 1: Retrato de estudio de un joven con chaqueta verde oliva">
+          <img src="img/eco/eco-01.jpg" alt="Retrato de estudio de un joven con chaqueta verde oliva" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="2" data-src="img/eco/eco-02.jpg" data-alt="Joven de chaqueta verde oliva en plano medio sobre fondo gris" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 2: Joven de chaqueta verde oliva en plano medio sobre fondo gris">
+          <img src="img/eco/eco-02.jpg" alt="Joven de chaqueta verde oliva en plano medio sobre fondo gris" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="3" data-src="img/eco/eco-03.jpg" data-alt="Retrato cercano de un joven sentado, mirando a cámara" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 3: Retrato cercano de un joven sentado, mirando a cámara">
+          <img src="img/eco/eco-03.jpg" alt="Retrato cercano de un joven sentado, mirando a cámara" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="4" data-src="img/eco/eco-04.jpg" data-alt="Retrato de perfil de una joven con top blanco de manga larga" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 4: Retrato de perfil de una joven con top blanco de manga larga">
+          <img src="img/eco/eco-04.jpg" alt="Retrato de perfil de una joven con top blanco de manga larga" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="5" data-src="img/eco/eco-05.jpg" data-alt="Joven de cuerpo entero con camiseta blanca y jeans" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 5: Joven de cuerpo entero con camiseta blanca y jeans">
+          <img src="img/eco/eco-05.jpg" alt="Joven de cuerpo entero con camiseta blanca y jeans" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="6" data-src="img/eco/eco-06.jpg" data-alt="Retrato de una joven con suéter blanco sobre fondo oscuro" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 6: Retrato de una joven con suéter blanco sobre fondo oscuro">
+          <img src="img/eco/eco-06.jpg" alt="Retrato de una joven con suéter blanco sobre fondo oscuro" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="7" data-src="img/eco/eco-07.jpg" data-alt="Tríptico de retratos de una joven con tres expresiones distintas" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 7: Tríptico de retratos de una joven con tres expresiones distintas">
+          <img src="img/eco/eco-07.jpg" alt="Tríptico de retratos de una joven con tres expresiones distintas" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="8" data-src="img/eco/eco-08.jpg" data-alt="Tríptico de retratos de un joven con gafas" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 8: Tríptico de retratos de un joven con gafas">
+          <img src="img/eco/eco-08.jpg" alt="Tríptico de retratos de un joven con gafas" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="9" data-src="img/eco/eco-09.jpg" data-alt="Joven de cuerpo entero con sudadera negra y pantalón cargo" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 9: Joven de cuerpo entero con sudadera negra y pantalón cargo">
+          <img src="img/eco/eco-09.jpg" alt="Joven de cuerpo entero con sudadera negra y pantalón cargo" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="10" data-src="img/eco/eco-10.jpg" data-alt="Joven de cuerpo entero con camiseta negra y jeans" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 10: Joven de cuerpo entero con camiseta negra y jeans">
+          <img src="img/eco/eco-10.jpg" alt="Joven de cuerpo entero con camiseta negra y jeans" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="11" data-src="img/eco/eco-11.jpg" data-alt="Mujer con blazer verde oliva y pantalón blanco" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 11: Mujer con blazer verde oliva y pantalón blanco">
+          <img src="img/eco/eco-11.jpg" alt="Mujer con blazer verde oliva y pantalón blanco" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="12" data-src="img/eco/eco-12.jpg" data-alt="Hombre con camisa blanca y chaqueta negra" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 12: Hombre con camisa blanca y chaqueta negra">
+          <img src="img/eco/eco-12.jpg" alt="Hombre con camisa blanca y chaqueta negra" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="13" data-src="img/eco/eco-13.jpg" data-alt="Mujer con blazer negro y pantalón oscuro" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 13: Mujer con blazer negro y pantalón oscuro">
+          <img src="img/eco/eco-13.jpg" alt="Mujer con blazer negro y pantalón oscuro" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="14" data-src="img/eco/eco-14.jpg" data-alt="Hombre mayor con suéter azul marino" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 14: Hombre mayor con suéter azul marino">
+          <img src="img/eco/eco-14.jpg" alt="Hombre mayor con suéter azul marino" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="15" data-src="img/eco/eco-15.jpg" data-alt="Primer plano de un hombre joven con suéter negro" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 15: Primer plano de un hombre joven con suéter negro">
+          <img src="img/eco/eco-15.jpg" alt="Primer plano de un hombre joven con suéter negro" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="16" data-src="img/eco/eco-16.jpg" data-alt="Retrato de medio cuerpo de un hombre con suéter oscuro" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 16: Retrato de medio cuerpo de un hombre con suéter oscuro">
+          <img src="img/eco/eco-16.jpg" alt="Retrato de medio cuerpo de un hombre con suéter oscuro" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="17" data-src="img/eco/eco-17.jpg" data-alt="Retrato de una joven con suéter blanco de cuello redondo" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 17: Retrato de una joven con suéter blanco de cuello redondo">
+          <img src="img/eco/eco-17.jpg" alt="Retrato de una joven con suéter blanco de cuello redondo" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="18" data-src="img/eco/eco-18.jpg" data-alt="Retrato de una joven con suéter blanco mirando a cámara" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 18: Retrato de una joven con suéter blanco mirando a cámara">
+          <img src="img/eco/eco-18.jpg" alt="Retrato de una joven con suéter blanco mirando a cámara" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="19" data-src="img/eco/eco-19.jpg" data-alt="Retrato frontal de una mujer con suéter beige" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 19: Retrato frontal de una mujer con suéter beige">
+          <img src="img/eco/eco-19.jpg" alt="Retrato frontal de una mujer con suéter beige" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="20" data-src="img/eco/eco-20.jpg" data-alt="Retrato de una mujer de cabello castaño con suéter claro" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 20: Retrato de una mujer de cabello castaño con suéter claro">
+          <img src="img/eco/eco-20.jpg" alt="Retrato de una mujer de cabello castaño con suéter claro" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="21" data-src="img/eco/eco-21.jpg" data-alt="Hombre con blazer gris sentado sobre fondo azul" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 21: Hombre con blazer gris sentado sobre fondo azul">
+          <img src="img/eco/eco-21.jpg" alt="Hombre con blazer gris sentado sobre fondo azul" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="22" data-src="img/eco/eco-22.jpg" data-alt="Hombre joven con las manos entrelazadas y suéter gris" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 22: Hombre joven con las manos entrelazadas y suéter gris">
+          <img src="img/eco/eco-22.jpg" alt="Hombre joven con las manos entrelazadas y suéter gris" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="perfiles" data-i="23" data-src="img/eco/eco-23.jpg" data-alt="Mujer pelirroja con suéter verde azulado" data-name="Perfiles y buyer persona" aria-label="Ampliar imagen 23: Mujer pelirroja con suéter verde azulado">
+          <img src="img/eco/eco-23.jpg" alt="Mujer pelirroja con suéter verde azulado" loading="lazy" width="800" height="600">
+          <span class="cap">Perfiles y buyer persona</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="campus" data-i="24" data-src="img/eco/eco-24.jpg" data-alt="Joven caminando por un pasillo del campus con el celular en la mano" data-name="Espacios del campus" aria-label="Ampliar imagen 24: Joven caminando por un pasillo del campus con el celular en la mano">
+          <img src="img/eco/eco-24.jpg" alt="Joven caminando por un pasillo del campus con el celular en la mano" loading="lazy" width="800" height="600">
+          <span class="cap">Espacios del campus</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="campus" data-i="25" data-src="img/eco/eco-25.jpg" data-alt="Estudiante mirando la fachada del edificio del campus" data-name="Espacios del campus" aria-label="Ampliar imagen 25: Estudiante mirando la fachada del edificio del campus">
+          <img src="img/eco/eco-25.jpg" alt="Estudiante mirando la fachada del edificio del campus" loading="lazy" width="800" height="600">
+          <span class="cap">Espacios del campus</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="campus" data-i="26" data-src="img/eco/eco-26.jpg" data-alt="Estudiante extendiendo la mano hacia la cámara en la entrada del campus" data-name="Espacios del campus" aria-label="Ampliar imagen 26: Estudiante extendiendo la mano hacia la cámara en la entrada del campus">
+          <img src="img/eco/eco-26.jpg" alt="Estudiante extendiendo la mano hacia la cámara en la entrada del campus" loading="lazy" width="800" height="600">
+          <span class="cap">Espacios del campus</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="campus" data-i="27" data-src="img/eco/eco-27.jpg" data-alt="Joven sentado en las escaleras del campus junto al aviso de Emprendimiento" data-name="Espacios del campus" aria-label="Ampliar imagen 27: Joven sentado en las escaleras del campus junto al aviso de Emprendimiento">
+          <img src="img/eco/eco-27.jpg" alt="Joven sentado en las escaleras del campus junto al aviso de Emprendimiento" loading="lazy" width="800" height="600">
+          <span class="cap">Espacios del campus</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="campus" data-i="28" data-src="img/eco/eco-28.jpg" data-alt="Estudiantes caminando por un corredor del campus" data-name="Espacios del campus" aria-label="Ampliar imagen 28: Estudiantes caminando por un corredor del campus">
+          <img src="img/eco/eco-28.jpg" alt="Estudiantes caminando por un corredor del campus" loading="lazy" width="800" height="600">
+          <span class="cap">Espacios del campus</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="campus" data-i="29" data-src="img/eco/eco-29.jpg" data-alt="Joven sentado en los escalones de un espacio abierto del campus" data-name="Espacios del campus" aria-label="Ampliar imagen 29: Joven sentado en los escalones de un espacio abierto del campus">
+          <img src="img/eco/eco-29.jpg" alt="Joven sentado en los escalones de un espacio abierto del campus" loading="lazy" width="800" height="600">
+          <span class="cap">Espacios del campus</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="campus" data-i="30" data-src="img/eco/eco-30.jpg" data-alt="Estudiante leyendo con audífonos entre asientos amarillos" data-name="Espacios del campus" aria-label="Ampliar imagen 30: Estudiante leyendo con audífonos entre asientos amarillos">
+          <img src="img/eco/eco-30.jpg" alt="Estudiante leyendo con audífonos entre asientos amarillos" loading="lazy" width="800" height="600">
+          <span class="cap">Espacios del campus</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="grupos" data-i="31" data-src="img/eco/eco-31.jpg" data-alt="Dos estudiantes conversando en el gimnasio del campus" data-name="Grupos en espacios tranquilos" aria-label="Ampliar imagen 31: Dos estudiantes conversando en el gimnasio del campus">
+          <img src="img/eco/eco-31.jpg" alt="Dos estudiantes conversando en el gimnasio del campus" loading="lazy" width="800" height="600">
+          <span class="cap">Grupos en espacios tranquilos</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="grupos" data-i="32" data-src="img/eco/eco-32.jpg" data-alt="Estudiantes entrenando y conversando en el gimnasio" data-name="Grupos en espacios tranquilos" aria-label="Ampliar imagen 32: Estudiantes entrenando y conversando en el gimnasio">
+          <img src="img/eco/eco-32.jpg" alt="Estudiantes entrenando y conversando en el gimnasio" loading="lazy" width="800" height="600">
+          <span class="cap">Grupos en espacios tranquilos</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="grupos" data-i="33" data-src="img/eco/eco-33.jpg" data-alt="Tres estudiantes sentados en las gradas amarillas del campus" data-name="Grupos en espacios tranquilos" aria-label="Ampliar imagen 33: Tres estudiantes sentados en las gradas amarillas del campus">
+          <img src="img/eco/eco-33.jpg" alt="Tres estudiantes sentados en las gradas amarillas del campus" loading="lazy" width="800" height="600">
+          <span class="cap">Grupos en espacios tranquilos</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="grupos" data-i="34" data-src="img/eco/eco-34.jpg" data-alt="Tres estudiantes conversando y riendo en las gradas" data-name="Grupos en espacios tranquilos" aria-label="Ampliar imagen 34: Tres estudiantes conversando y riendo en las gradas">
+          <img src="img/eco/eco-34.jpg" alt="Tres estudiantes conversando y riendo en las gradas" loading="lazy" width="800" height="600">
+          <span class="cap">Grupos en espacios tranquilos</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="grupos" data-i="35" data-src="img/eco/eco-35.jpg" data-alt="Mujer de pie en una zona de estudio del campus" data-name="Grupos en espacios tranquilos" aria-label="Ampliar imagen 35: Mujer de pie en una zona de estudio del campus">
+          <img src="img/eco/eco-35.jpg" alt="Mujer de pie en una zona de estudio del campus" loading="lazy" width="800" height="600">
+          <span class="cap">Grupos en espacios tranquilos</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="momentos" data-i="36" data-src="img/eco/eco-36.jpg" data-alt="Graduados lanzando sus birretes al aire en la ceremonia" data-name="Momentos reales" aria-label="Ampliar imagen 36: Graduados lanzando sus birretes al aire en la ceremonia">
+          <img src="img/eco/eco-36.jpg" alt="Graduados lanzando sus birretes al aire en la ceremonia" loading="lazy" width="800" height="600">
+          <span class="cap">Momentos reales</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="momentos" data-i="37" data-src="img/eco/eco-37.jpg" data-alt="Retrato de un graduado con toga y birrete durante la ceremonia" data-name="Momentos reales" aria-label="Ampliar imagen 37: Retrato de un graduado con toga y birrete durante la ceremonia">
+          <img src="img/eco/eco-37.jpg" alt="Retrato de un graduado con toga y birrete durante la ceremonia" loading="lazy" width="800" height="600">
+          <span class="cap">Momentos reales</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="momentos" data-i="38" data-src="img/eco/eco-38.jpg" data-alt="Estudiante leyendo sentada en la plaza del campus" data-name="Momentos reales" aria-label="Ampliar imagen 38: Estudiante leyendo sentada en la plaza del campus">
+          <img src="img/eco/eco-38.jpg" alt="Estudiante leyendo sentada en la plaza del campus" loading="lazy" width="800" height="600">
+          <span class="cap">Momentos reales</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="momentos" data-i="39" data-src="img/eco/eco-39.jpg" data-alt="Dos estudiantes trabajando con un portátil al aire libre" data-name="Momentos reales" aria-label="Ampliar imagen 39: Dos estudiantes trabajando con un portátil al aire libre">
+          <img src="img/eco/eco-39.jpg" alt="Dos estudiantes trabajando con un portátil al aire libre" loading="lazy" width="800" height="600">
+          <span class="cap">Momentos reales</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="momentos" data-i="40" data-src="img/eco/eco-40.jpg" data-alt="Estudiante leyendo en las escaleras exteriores del campus" data-name="Momentos reales" aria-label="Ampliar imagen 40: Estudiante leyendo en las escaleras exteriores del campus">
+          <img src="img/eco/eco-40.jpg" alt="Estudiante leyendo en las escaleras exteriores del campus" loading="lazy" width="800" height="600">
+          <span class="cap">Momentos reales</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="momentos" data-i="41" data-src="img/eco/eco-41.jpg" data-alt="Vista aérea de estudiantes caminando por un sendero del campus" data-name="Momentos reales" aria-label="Ampliar imagen 41: Vista aérea de estudiantes caminando por un sendero del campus">
+          <img src="img/eco/eco-41.jpg" alt="Vista aérea de estudiantes caminando por un sendero del campus" loading="lazy" width="800" height="600">
+          <span class="cap">Momentos reales</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="detalle" data-i="42" data-src="img/eco/eco-42.jpg" data-alt="Dos personas conversando en una mesa de trabajo con portátil" data-name="Planos detalle de la acción" aria-label="Ampliar imagen 42: Dos personas conversando en una mesa de trabajo con portátil">
+          <img src="img/eco/eco-42.jpg" alt="Dos personas conversando en una mesa de trabajo con portátil" loading="lazy" width="800" height="600">
+          <span class="cap">Planos detalle de la acción</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="detalle" data-i="43" data-src="img/eco/eco-43.jpg" data-alt="Manos trabajando sobre un tablero de materiales y bocetos" data-name="Planos detalle de la acción" aria-label="Ampliar imagen 43: Manos trabajando sobre un tablero de materiales y bocetos">
+          <img src="img/eco/eco-43.jpg" alt="Manos trabajando sobre un tablero de materiales y bocetos" loading="lazy" width="800" height="600">
+          <span class="cap">Planos detalle de la acción</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="detalle" data-i="44" data-src="img/eco/eco-44.jpg" data-alt="Manos dibujando junto a una pieza impresa en 3D" data-name="Planos detalle de la acción" aria-label="Ampliar imagen 44: Manos dibujando junto a una pieza impresa en 3D">
+          <img src="img/eco/eco-44.jpg" alt="Manos dibujando junto a una pieza impresa en 3D" loading="lazy" width="800" height="600">
+          <span class="cap">Planos detalle de la acción</span>
+        </button>
+        <button type="button" class="eco-item" data-cat="detalle" data-i="45" data-src="img/eco/eco-45.jpg" data-alt="Dos estudiantes examinando una pieza impresa en 3D" data-name="Planos detalle de la acción" aria-label="Ampliar imagen 45: Dos estudiantes examinando una pieza impresa en 3D">
+          <img src="img/eco/eco-45.jpg" alt="Dos estudiantes examinando una pieza impresa en 3D" loading="lazy" width="800" height="600">
+          <span class="cap">Planos detalle de la acción</span>
+        </button>
+      <p class="eco-empty" id="ecoEmpty" hidden>No hay imágenes en esta familia.</p>
+    </div>
+
+    <div class="dt-note"><b>Cómo usarlas.</b> Elige la familia según el módulo, no según la foto que más guste. Respeta la autorización de imagen de cada persona real y recuerda que el logo, los sellos y Meli nunca se generan con IA: se insertan los archivos oficiales.</div>
+  </div>
+</section>
+
+<dialog class="eco-lb" id="ecoLB" aria-label="Visor de imágenes">
+  <div class="box-lb">
+    <div class="top">
+      <span id="ecoPos">01 / 45</span>
+      <div class="acts">
+        <a id="ecoDl" href="#" download><span>Descargar</span> ↓</a>
+        <button type="button" id="ecoClose" aria-label="Cerrar el visor">Cerrar <span>✕</span></button>
+      </div>
+    </div>
+    <div class="lbstage">
+      <button type="button" class="navbtn" id="ecoPrev" aria-label="Imagen anterior">‹</button>
+      <img id="ecoImg" src="" alt="">
+      <button type="button" class="navbtn" id="ecoNext" aria-label="Imagen siguiente">›</button>
+    </div>
+    <div class="foot">
+      <div><b id="ecoCat"></b><span id="ecoAlt"></span></div>
+      <span>Usa ← → para navegar · Esc para cerrar</span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+window.ECO_FICHAS = {'perfiles': {'title': 'Perfiles y buyer persona', 'sub': 'Pregrado, posgrado, educación continua y familias', 'desc': 'Retratos de distintos perfiles etarios y roles en encuadres limpios y vestuario sobrio.', 'insumo': 'Parten del ejercicio de ICP y buyer persona entregado como base para definir los perfiles de formación y entorno familiar.', 'intencion': 'Representar con claridad los niveles y cercanía familiar sin encasillar cada rostro a una sola landing.', 'uso': 'Aplicable en módulos de segmentación, perfiles de ingreso, testimonios o bloques de acompañamiento en cualquier landing.'}, 'campus': {'title': 'Espacios del campus con luz natural y dirección', 'sub': 'Arquitectura, recorridos y vida universitaria', 'desc': 'Personas en movimiento y con dirección clara dentro de la arquitectura y zonas abiertas del campus, con luz natural.', 'insumo': 'Se apoya en un insumo amplio de imágenes de espacios ya disponible para dar contexto y variedad.', 'intencion': 'Mostrar escala real, luz y recorridos del campus para aportar credibilidad y lectura espacial.', 'uso': 'En portadas o banners de campus, vida universitaria, admisiones o experiencias.'}, 'grupos': {'title': 'Grupos en espacios tranquilos con luz del lugar', 'sub': 'Cercanía y naturalidad sin poses', 'desc': 'Grupos reducidos en espacios calmos, aprovechando la iluminación propia del entorno y la dinámica cotidiana.', 'insumo': 'No aplica.', 'intencion': 'Capturar cercanía y naturalidad en situaciones de interacción sin forzar poses ni escenografía artificial.', 'uso': 'Funcional en módulos de bienestar, acompañamiento, comunidades o formación entre niveles.'}, 'momentos': {'title': 'Momentos reales', 'sub': 'Hitos y hábitos del recorrido académico', 'desc': 'Situaciones reales como grados, caminatas hacia la universidad o desplazamientos diarios donde el momento y el lugar hablan por sí solos.', 'insumo': 'Contamos con un buen insumo en este tipo de registros reales (como grados) para sumar al banco sin depender solo de nuevas tomas.', 'intencion': 'Aportar veracidad y continuidad entre etapas y niveles formativos a través de hitos y hábitos reales.', 'uso': 'Útil para cierres, portadas de video, historias o banners transversales de recorrido académico.'}, 'detalle': {'title': 'Planos detalle de la acción', 'sub': 'El gesto concreto, en primer plano', 'desc': 'Planos cerrados y ángulos variados sobre manos, materiales, cuadernos o herramientas en uso.', 'insumo': 'No aplica.', 'intencion': 'Hacer visible la acción concreta que ocurre en la universidad mediante un elemento humano fácil de reconocer y relacionar.', 'uso': 'Adecuado para detalles de apoyo, tarjetas, portadas de video y fondos de contraste en cualquier landing sin competir con el texto.'}};
+</script>
+
+
+<!-- 09 SHOOTING INSTITUCIONAL -->
+<section id="shooting" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Producción · Book de dirección de arte</span><h2>Shooting institucional<span class="dot">.</span></h2></div>
+      <p>Una jornada, cinco universos narrativos y reglas de cámara para producir las fotos que alimentan el banco del portal: auténticas, naturales y editoriales, con la luz real del campus.</p>
+    </div>
+
+    <div class="sh-hero">
+      <span class="eyebrow" style="color:rgba(255,255,255,.66)">Manifiesto visual</span>
+      <p class="sh-quote">Retratamos cómo se habita, se crea y se interactúa en la Universidad Ean<span class="dot">.</span></p>
+      <p class="sh-sub">Integramos a las personas con la arquitectura y el entorno del sector sin recurrir a clichés universitarios ni a anti-clichés artificiales.</p>
+      <div class="sh-stats">
+        <div><span class="n">4 h</span><span>de jornada, en la mañana</span></div>
+        <div><span class="n">20</span><span>personas convocadas</span></div>
+        <div><span class="n">14–16</span><span>en set, con citación escalonada</span></div>
+        <div><span class="n">45–60</span><span>fotos finales editadas</span></div>
+      </div>
+      <div class="row" style="gap:12px;flex-wrap:wrap">
+        <a class="btn green" href="recursos/book-direccion-arte-shooting-ean.pdf" download>Descargar el book · PDF</a>
+        <a class="btn" href="#imagenes">Ver el banco de imágenes</a>
+      </div>
+    </div>
+    <p class="sh-note">Enfoque de transición: resuelve las necesidades inmediatas con colaboradores voluntarios y queda preparado para ampliarse en febrero, con mayor presencia estudiantil en el campus.</p>
+
+    <div class="sh-rules">
+      <div class="sh-rule"><span class="rn">01</span><b>Acción con propósito</b><p>Nada de sonrisas forzadas, brazos cruzados o miradas al infinito; tampoco caminatas sin rumbo ni cafés decorativos. Cada escena parte de una tarea creíble: revisar un plano, anotar una idea, corregir en pantalla, desplazarse hacia un punto o hacer una pausa real.</p></div>
+      <div class="sh-rule"><span class="rn">02</span><b>Espacios, objetos y detalles</b><p>Alternamos escenas con personas y planos de detalle sin rostro completo: manos trabajando, libretas en uso, muestras de materiales, pantallas consultadas, luz natural y texturas de madera, concreto y vegetación.</p></div>
+      <div class="sh-rule"><span class="rn">03</span><b>Regla de ángulos</b><p>Los contrapicados marcados, picados, líneas estructurales y planos amplios se reservan para arquitectura, recorridos, escaleras y entorno urbano. En personas, naturalidad, proporción limpia y encuadre respirado; los ángulos marcados solo cuando aportan narrativa o escala.</p></div>
+      <div class="sh-rule"><span class="rn">04</span><b>Luz natural y paleta orgánica</b><p>Luz de ventanas, patios, corredores y exteriores, con tonos piel fieles, calidez orgánica y presencia equilibrada del verde institucional y el entorno.</p></div>
+    </div>
+
+    <div class="sh-fronts">
+      <div class="sh-front dark">
+        <span class="eyebrow" style="color:rgba(255,255,255,.66)">Prioridad en cámara</span>
+        <h3>Primera impresión.</h3>
+        <p>Ahí donde la credibilidad y la luz real marcan la diferencia: portadas de landings principales, cards transversales reutilizables en distintas secciones y portadas o miniaturas de video.</p>
+        <div class="chips"><span>Portadas de landing</span><span>Cards transversales</span><span>Portadas de video</span></div>
+      </div>
+      <div class="sh-front">
+        <span class="eyebrow">Apoyo con IA y archivo</span>
+        <h3>Escala sin romper el sistema.</h3>
+        <p>Landings específicas de programas, por su volumen y variedad, y cards secundarias o complementarias: la generación con IA o el banco existente permiten escalar manteniendo la coherencia estética con el sistema general.</p>
+        <div class="chips"><span>Programas</span><span>Cards secundarias</span><span>Banco existente</span></div>
+      </div>
+    </div>
+
+    <div class="sh-block">
+      <div class="sh-block-head">
+        <span class="eyebrow">Narrativa</span>
+        <h3>Cinco universos narrativos<span class="dot">.</span></h3>
+        <p>Son transversales a los segmentos y a los programas: una misma situación responde a distintas audiencias según los perfiles convocados y el encuadre final.</p>
+      </div>
+      <div class="sh-uni">
+        <div class="sh-u"><span class="un">01</span><b>Aprender haciendo</b><span class="lab">Enfoque visual</span><p>Proceso creativo, práctica y colaboración real sin rigidez.</p><span class="lab">Acciones y encuadres</span><p>Mesas de trabajo, revisión conjunta de materiales o pantallas, manos anotando o manipulando objetos en uso, planos cerrados y cenitales.</p></div>
+        <div class="sh-u"><span class="un">02</span><b>Arquitectura y espacio</b><span class="lab">Enfoque visual</span><p>El campus y su relación con la luz, el recorrido y el bienestar.</p><span class="lab">Acciones y encuadres</span><p>Planos abiertos de escaleras, rampas, patios y zonas verdes con personas a escala; juegos de luz natural, sombras y texturas del edificio.</p></div>
+        <div class="sh-u"><span class="un">03</span><b>Encuentro y conversación</b><span class="lab">Enfoque visual</span><p>Intercambio cercano, escucha y vínculo cotidiano.</p><span class="lab">Acciones y encuadres</span><p>Conversaciones reales de pie o sentados en zonas activas, desplazamientos con rumbo, planos medios o abiertos con interacción genuina.</p></div>
+        <div class="sh-u"><span class="un">04</span><b>Campus y sector</b><span class="lab">Enfoque visual</span><p>Vínculo activo con el entorno urbano: El Nogal y la Calle 79.</p><span class="lab">Acciones y encuadres</span><p>Accesos, cruces, veredas, cafés cercanos, bicicletas, reflejos en cristales y escenas que sitúan la experiencia en el sector.</p></div>
+        <div class="sh-u"><span class="un">05</span><b>Propósito y pausa</b><span class="lab">Enfoque visual</span><p>Enfoque, proyección y respiro dentro de la jornada.</p><span class="lab">Acciones y encuadres</span><p>Momentos de concentración, lectura o pausa breve con luz lateral suave, siluetas o encuadres limpios sin poses grandilocuentes.</p></div>
+      </div>
+    </div>
+
+    <div class="sh-block">
+      <div class="sh-block-head">
+        <span class="eyebrow">Casting</span>
+        <h3>20 convocados, 14–16 en set<span class="dot">.</span></h3>
+        <p>El overbooking absorbe imprevistos de agenda académica o laboral sin frenar la jornada. Cada perfil tiene un rol y un aprovechamiento principal.</p>
+      </div>
+      <div class="sh-cast">
+        <div class="sh-bar" aria-hidden="true">
+          <span style="flex:6;background:var(--green)">6</span>
+          <span style="flex:4;background:var(--ink);color:#FFFFFF">4</span>
+          <span style="flex:2;background:var(--green-dark);color:#FFFFFF">2</span>
+          <span style="flex:3;background:#A1A2A2">3</span>
+          <span style="flex:3;background:#464748;color:#FFFFFF">3</span>
+          <span style="flex:2;background:#D0D0D1">2</span>
+        </div>
+        <div class="sh-legend">
+          <span><i style="background:var(--green)"></i>Pregrado · 6</span>
+          <span><i style="background:var(--ink)"></i>Posgrado y graduados · 4</span>
+          <span><i style="background:var(--green-dark)"></i>Educación continua · 2</span>
+          <span><i style="background:#A1A2A2"></i>Docentes · 3</span>
+          <span><i style="background:#464748"></i>Colaboradores · 3</span>
+          <span><i style="background:#D0D0D1"></i>Ambientación · 2</span>
+        </div>
+      </div>
+      <div class="dt-table wide">
+        <table>
+          <thead><tr><th>Segmento y perfil</th><th>Convocados</th><th>Meta en set</th><th>Rol y aprovechamiento principal</th></tr></thead>
+          <tbody>
+            <tr><td><b>Estudiantes de pregrado</b></td><td class="num">6</td><td class="num">4–5</td><td>Portadas de Home, Pregrados, Admisiones, Bienestar, Test vocacional y escenas de campus y trabajo colaborativo.</td></tr>
+            <tr><td><b>Posgrado y graduados</b></td><td class="num">4</td><td class="num">2–3</td><td>Portadas de Posgrados, Experiencia posgrado, Inscripciones, Empresas y perfiles profesionales o ejecutivos.</td></tr>
+            <tr><td><b>Educación continua</b></td><td class="num">2</td><td class="num">1–2</td><td>Escenas de actualización profesional, aprendizaje aplicado y acompañamiento práctico.</td></tr>
+            <tr><td><b>Docentes</b></td><td class="num">3</td><td class="num">2</td><td>Retratos institucionales y ambientales, mentorías con estudiantes y preparación académica.</td></tr>
+            <tr><td><b>Colaboradores administrativos</b></td><td class="num">3</td><td class="num">2–3</td><td>Portal de colaboradores, asesoría estudiantil (Financiación, Cuenta conmigo, Admisiones) y cultura interna.</td></tr>
+            <tr><td><b>Ambientación y apoyo</b></td><td class="num">2</td><td class="num">1–2</td><td>Profundidad en pasillos y zonas abiertas, movimiento natural y refuerzo de grupos sin repetir rostros.</td></tr>
+            <tr><td><b>Total</b></td><td class="num"><b>20</b></td><td class="num"><b>14–16</b></td><td>Cobertura integral de audiencias mediante citación escalonada por bloques.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sh-block">
+      <div class="sh-block-head">
+        <span class="eyebrow">Ficha técnica</span>
+        <h3>La producción, en seis datos<span class="dot">.</span></h3>
+      </div>
+      <dl class="sh-specs">
+        <div><dt>Duración estimada</dt><dd>Una jornada de medio día (4 horas), sugerida en franja de mañana, de 9:00 a. m. a 1:00 p. m., para aprovechar la luz natural.</dd></div>
+        <div><dt>Galería de preselección</dt><dd>De 100 a 160 tomas técnicamente aprovechables entregadas por el proveedor, con un ritmo flexible acordado en set.</dd></div>
+        <div><dt>Meta de entrega final</dt><dd>De 45 a 60 fotografías seleccionadas y editadas por curaduría de Diseño: portadas, transversales, portadas de video y retratos.</dd></div>
+        <div><dt>Regla de encuadre web</dt><dd>Sujeto u objeto principal dentro del 60 % central, con espacio negativo para titulares y botones en escritorio, tablet, celular y tarjetas.</dd></div>
+        <div><dt>Variación de planos</dt><dd>Planos abiertos de arquitectura y contexto, medios de interacción, cerrados y detalles; orientación horizontal y vertical alternadas en las escenas clave.</dd></div>
+        <div><dt>Estándar de archivo</dt><dd>Alta resolución en perfil sRGB; exportación web en JPG o WebP calidad 80 según cada contenedor del portal.</dd></div>
+      </dl>
+    </div>
+
+    <div class="sh-block">
+      <div class="sh-block-head">
+        <span class="eyebrow">Jornada · 4 horas</span>
+        <h3>Tres bloques, cero tiempos muertos<span class="dot">.</span></h3>
+        <p>Citación escalonada para que cada participante invierta entre una hora y hora y media, sin cronograma rígido minuto a minuto.</p>
+      </div>
+      <div class="sh-day">
+        <div class="sh-b">
+          <span class="time">9:00 – 10:30 a. m.</span>
+          <h4>Bloque 1 · Inicio</h4>
+          <div class="who"><span>Docentes · 3</span><span>Colaboradores · 3</span><span>Pregrado inicial · 2–3</span></div>
+          <p>Retratos rápidos de docentes y colaboradores para liberarlos pronto, escenas de asesoría y mentoría, y las primeras dinámicas colaborativas.</p>
+        </div>
+        <div class="sh-b">
+          <span class="time">10:30 a. m. – 12:00 m.</span>
+          <h4>Bloque 2 · Central</h4>
+          <div class="who"><span>Resto de pregrado · 3–4</span><span>Ambientación · 2</span></div>
+          <p>Escenas grupales de vida universitaria y aprendizaje activo; arquitectura, patios y escaleras, con tomas de amplitud espacial y el 60 % central.</p>
+        </div>
+        <div class="sh-b">
+          <span class="time">12:00 m. – 1:00 p. m.</span>
+          <h4>Bloque 3 · Cierre</h4>
+          <div class="who"><span>Posgrado y graduados · 4</span><span>Educación continua · 2</span></div>
+          <p>Portadas ejecutivas y profesionales, proyección laboral, portadas de video y remates transversales sugeridos en conjunto con el fotógrafo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sh-block">
+      <div class="sh-block-head">
+        <span class="eyebrow">Condiciones</span>
+        <h3>Lo que pone el equipo y lo que resuelve el proveedor<span class="dot">.</span></h3>
+      </div>
+      <div class="sh-cond">
+        <div class="sh-c"><b>Vestuario y permisos</b><p>Participantes voluntarios de la comunidad: no hay producción de vestuario ni maquillaje. Ropa propia en tonos neutros o armónicos, sin estampados estridentes ni logos grandes, y autorización de uso de imagen firmada.</p></div>
+        <div class="sh-c"><b>Trabajo en dupla</b><p>Diseño y Mercadeo aportan la intención narrativa, las prioridades de encuadre y la curaduría posterior; el fotógrafo resuelve luz, ritmo y composición en tiempo real.</p></div>
+        <div class="sh-c"><b>Grupos y locación</b><p>Escenas de 2 a 4 personas en zonas acotadas, con campus despejado y trabajo por islas cercanas: en cada parada, planos generales, medios y detalles.</p></div>
+      </div>
+    </div>
+
+    <div class="sh-close">
+      <div>
+        <span class="eyebrow">Del set al portal</span>
+        <p>Las tomas de esta jornada son la materia prima del banco: se curan, se recortan y se adaptan a portadas, banners, tarjetas y video. La misma imagen debe servir hoy en el portal y en futuras ampliaciones del sistema.</p>
+      </div>
+      <div class="row" style="gap:10px;flex-wrap:wrap">
+        <a class="btn green" href="recursos/book-direccion-arte-shooting-ean.pdf" download>Descargar el book · PDF</a>
+        <a class="btn" href="#imagenes">Ver el ecosistema</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 10 MELI -->
 <section id="meli" class="sec">
   <div class="wrap" style="gap:40px">
     <div class="sec-head">
@@ -788,7 +2495,7 @@ footer.foot .legal{border-top:1px solid var(--ink-3);padding-top:24px;display:fl
   </div>
 </section>
 
-<!-- 08 MERCH -->
+<!-- 11 MERCH -->
 <section id="merch" class="sec">
   <div class="wrap" style="gap:40px">
     <div class="sec-head">
@@ -1194,7 +2901,7 @@ footer.foot .legal{border-top:1px solid var(--ink-3);padding-top:24px;display:fl
     const onScroll = () => setShown(window.scrollY > 4);
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     if ('IntersectionObserver' in window) {
-      const secs = ['logotipo', 'recursos', 'color', 'tipografia', 'composicion', 'arquetipo', 'guia', 'meli', 'merch'].map(id => document.getElementById(id));
+      const secs = ['logotipo', 'recursos', 'color', 'tipografia', 'composicion', 'arquetipo', 'guia', 'detener', 'imagenes', 'shooting', 'meli', 'merch'].map(id => document.getElementById(id));
       const vis = new Map();
       const io = new IntersectionObserver(es => {
         es.forEach(e => vis.set(e.target.id, e.isIntersecting));
@@ -1205,6 +2912,175 @@ footer.foot .legal{border-top:1px solid var(--ink-3);padding-top:24px;display:fl
     }
   })();
 })();
+
+
+/* ---------- Detener el pulgar: capítulos ---------- */
+(function(){
+  const items = [...document.querySelectorAll('.dt-item')];
+  const panels = [...document.querySelectorAll('.dt-panel')];
+  if (!items.length) return;
+  const jump = (id) => {
+    items.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.dt === id)));
+    panels.forEach(p => { p.hidden = p.dataset.dt !== id; });
+    requestAnimationFrame(() => { if (window.__dtHints) window.__dtHints(); });
+    const body = document.querySelector('.dt-body');
+    if (!body) return;
+    const r = body.getBoundingClientRect();
+    if (r.top < 64) window.scrollTo({ top: window.scrollY + r.top - 76, behavior: 'smooth' });
+  };
+  items.forEach(b => b.addEventListener('click', () => jump(b.dataset.dt)));
+  document.querySelectorAll('[data-dt-jump]').forEach(b => b.addEventListener('click', () => {
+    jump(b.dataset.dtJump);
+    const guide = document.querySelector('.dt-guide');
+    if (guide) {
+      const r = guide.getBoundingClientRect();
+      window.scrollTo({ top: window.scrollY + r.top - 76, behavior: 'smooth' });
+    }
+  }));
+
+  /* Pista de desplazamiento: en pantallas estrechas, avisa cuando una tabla tiene más columnas */
+  const hints = () => {
+    document.querySelectorAll('.dt-panel:not([hidden]) .dt-table, #shooting .dt-table').forEach(t => {
+      const over = t.scrollWidth - t.clientWidth > 8;
+      let hint = t.previousElementSibling;
+      const has = hint && hint.classList && hint.classList.contains('dt-scrollhint');
+      if (over && !has) {
+        hint = document.createElement('div');
+        hint.className = 'dt-scrollhint';
+        hint.textContent = 'Desliza para ver todas las columnas →';
+        t.parentNode.insertBefore(hint, t);
+        t.addEventListener('scroll', () => {
+          hint.style.opacity = (t.scrollLeft + t.clientWidth >= t.scrollWidth - 12) ? '0' : '1';
+        }, { passive: true });
+      } else if (!over && has) {
+        hint.remove();
+      }
+    });
+  };
+  window.addEventListener('resize', () => { clearTimeout(window.__dtHintT); window.__dtHintT = setTimeout(hints, 160); });
+  window.__dtHints = hints;
+  requestAnimationFrame(hints);
+})();
+
+/* ---------- Checklist de salida ---------- */
+(function(){
+  const boxes = [...document.querySelectorAll('.dt-check input[data-ck]')];
+  if (!boxes.length) return;
+  const count = document.getElementById('dtCount');
+  const bar = document.getElementById('dtBar');
+  const reset = document.getElementById('dtReset');
+  const KEY = 'ean-detener-checklist';
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+  boxes.forEach(b => { b.checked = saved.includes(b.dataset.ck); });
+  const update = () => {
+    const n = boxes.filter(b => b.checked).length;
+    if (count) count.textContent = n + ' / ' + boxes.length;
+    if (bar) bar.style.width = (n / boxes.length * 100) + '%';
+    try { localStorage.setItem(KEY, JSON.stringify(boxes.filter(b => b.checked).map(b => b.dataset.ck))); } catch (e) {}
+  };
+  boxes.forEach(b => b.addEventListener('change', update));
+  if (reset) reset.addEventListener('click', () => { boxes.forEach(b => b.checked = false); update(); });
+  update();
+})();
+
+/* ---------- Ecosistema de imágenes: filtros, ficha y visor ---------- */
+(function(){
+  const grid = document.getElementById('ecoGrid');
+  if (!grid) return;
+  const famBtns = [...document.querySelectorAll('.eco-fam')];
+  const chips = [...document.querySelectorAll('#ecoChips .pill')];
+  const items = [...grid.querySelectorAll('.eco-item')];
+  const seenCats = new Set();
+  items.forEach(it => { if (!seenCats.has(it.dataset.cat)) { seenCats.add(it.dataset.cat); it.classList.add('eco-first'); } });
+  const ficha = document.getElementById('ecoFicha');
+  const count = document.getElementById('ecoCount');
+  const empty = document.getElementById('ecoEmpty');
+  const F = window.ECO_FICHAS || {};
+  const OVERVIEW = {
+    title: 'Un banco modular para todo el portal',
+    sub: '45 imágenes en cinco familias',
+    desc: 'Las imágenes no se diseñan para una landing aislada, sino como un banco modular aplicable en cualquier landing según nivel y categoría.',
+    dl: [['Regla', 'Encuadres limpios y reutilizables en portadas, banners, tarjetas y portadas de video.'],
+         ['Reutilización', 'Una misma imagen sirve a varios módulos sin quedar atada a una sola campaña.'],
+         ['Uso', 'Elige la familia por el módulo, no por la foto que más guste.']]
+  };
+  let cat = 'todo';
+  const visible = () => items.filter(it => it.dataset.cat === cat || cat === 'todo');
+
+  function renderFicha(){
+    if (!ficha) return;
+    const d = cat === 'todo' ? OVERVIEW : (F[cat] ? {
+      title: F[cat].title, sub: F[cat].sub, desc: F[cat].desc,
+      dl: [['Insumo', F[cat].insumo], ['Intención y objetivo', F[cat].intencion], ['Uso', F[cat].uso]]
+    } : OVERVIEW);
+    ficha.innerHTML = '<div><span class="eyebrow">' + d.sub + '</span><h3>' + d.title + '</h3><p>' + d.desc + '</p></div>' +
+      '<dl>' + d.dl.map(([t, v]) => '<div><dt>' + t + '</dt><dd>' + v + '</dd></div>').join('') + '</dl>';
+  }
+
+  function setCat(next){
+    cat = next;
+    famBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.cat === cat)));
+    items.forEach(it => { it.hidden = !(cat === 'todo' || it.dataset.cat === cat); });
+    const n = visible().length;
+    if (count) count.innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'imagen' : 'imágenes') + (cat === 'todo' ? ' en total' : ' en esta familia');
+    if (empty) empty.hidden = n > 0;
+    renderFicha();
+  }
+  famBtns.forEach(b => b.addEventListener('click', () => setCat(b.dataset.cat === cat ? 'todo' : b.dataset.cat)));
+  chips.forEach(c => c.addEventListener('click', () => setCat(c.dataset.cat)));
+  setCat('todo');
+
+  /* Visor */
+  const dlg = document.getElementById('ecoLB');
+  const img = document.getElementById('ecoImg');
+  const pos = document.getElementById('ecoPos');
+  const catEl = document.getElementById('ecoCat');
+  const altEl = document.getElementById('ecoAlt');
+  const dl = document.getElementById('ecoDl');
+  const prev = document.getElementById('ecoPrev');
+  const next = document.getElementById('ecoNext');
+  const close = document.getElementById('ecoClose');
+  let list = [], idx = 0;
+
+  function show(i){
+    if (!list.length) return;
+    idx = (i + list.length) % list.length;
+    const it = list[idx];
+    img.src = it.dataset.src;
+    img.alt = it.dataset.alt;
+    pos.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
+    catEl.textContent = it.dataset.name;
+    altEl.textContent = it.dataset.alt;
+    dl.href = it.dataset.src;
+  }
+  function open(it){
+    list = visible();
+    const i = list.indexOf(it);
+    show(i < 0 ? 0 : i);
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+    else dlg.setAttribute('open', '');
+  }
+  items.forEach(it => it.addEventListener('click', () => open(it)));
+  prev.addEventListener('click', () => show(idx - 1));
+  next.addEventListener('click', () => show(idx + 1));
+  close.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+  });
+})();
+
+/* Reajuste del ancla al terminar de cargar: las imágenes del hero cambian la altura y el navegador llega corto */
+window.addEventListener('load', () => {
+  if (location.hash.length > 1) {
+    const t = document.querySelector(location.hash);
+    if (t) setTimeout(() => window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 76, behavior: 'instant' }), 150);
+  }
+});
+
 </script>
 
 </body>
